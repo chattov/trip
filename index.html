@@ -283,6 +283,27 @@
     font-size: 12.5px;
     color: var(--ink);
   }
+  .kr-wx-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .kr-wx-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .kr-wx-head {
+    font-weight: 700;
+    color: var(--teal);
+    font-size: 12px;
+  }
   .wx-attr {
     margin-top: 6px;
     font-size: 11px;
@@ -624,6 +645,18 @@
     <span>12.08 조회 기준</span>
   </div>
   <div class="wx-strip" id="wxStrip"></div>
+  <div class="kr-wx-grid">
+    <div class="kr-wx-box">
+      <div class="kr-wx-head">🇰🇷 인천(ICN) 출발·도착 날씨</div>
+      <div><strong>12.13(일) 출발</strong> · ☁️ -1~7°C (낮 흐림 0% · 밤 이슬비)</div>
+      <div><strong>12.17(목) 도착</strong> · ☁️ 2~8°C (낮 흐림 · 이슬비 56%)</div>
+    </div>
+    <div class="kr-wx-box">
+      <div class="kr-wx-head">🇰🇷 부산(PUS) 출발·도착 날씨</div>
+      <div><strong>12.13(일) 출발</strong> · 🌧️ 6~11°C (낮 이슬비 45% · 밤 비)</div>
+      <div><strong>12.17(목) 도착</strong> · 🌦️ 6~13°C (낮 이슬비 47% · 밤 흐림)</div>
+    </div>
+  </div>
   <div class="wx-tip">
     <strong>옷차림 &amp; 우산 팁:</strong> 장저우·샤먼 낮 <strong>18~23°C</strong>로 포근한 가을 날씨(긴팔 + 가벼운 바람막이), 밤엔 <strong>14~18°C</strong>로 선선해요. 12/13·14·16·17 이슬비 예보가 있어 <strong>접이식 우산</strong>을 꼭 챙기세요! (출·귀국 날 인천은 영하권이라 두꺼운 패딩은 기내·캐리어 보관 추천)
   </div>
