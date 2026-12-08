@@ -3,8 +3,8 @@
   "short_name": "샤먼·장저우",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FAF6EE",
-  "theme_color": "#135D66",
+  "background_color": "#FCF9F2",
+  "theme_color": "#FCF9F2",
   "icons": [
     {
       "src": "icon-192.png",
