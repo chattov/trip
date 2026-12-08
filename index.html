@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>샤먼 &amp; 장저우 4박 5일</title>
+<style>
+  :root {
+    --bg: #FAF6EE;
+    --surface: #FFFDF8;
+    --surface-2: #F2EBE0;
+    --ink: #1F2426;
+    --muted: #666A6D;
+    --line: #E2D9C8;
+    --teal: #135D66;
+    --teal-soft: #E4F1F2;
+    --terra: #C86D44;
+    --terra-soft: #FBECE4;
+    --gold: #B9831B;
+    --gold-soft: #FBF3DE;
+    --shadow: 0 2px 10px rgba(31, 36, 38, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141718;
+      --surface: #1D2123;
+      --surface-2: #252A2D;
+      --ink: #F1EFEA;
+      --muted: #9BA2A6;
+      --line: #2F363A;
+      --teal: #58B8C4;
+      --teal-soft: #172E32;
+      --terra: #E48B62;
+      --terra-soft: #31211B;
+      --gold: #E5B34B;
+      --gold-soft: #2D2616;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--terra), var(--gold));
+  }
+    .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 4px 0 2px;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .dates {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .dday-pill {
+    background: var(--terra-soft);
+    color: var(--terra);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .flights-card {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+  }
+  .team-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .team-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .team-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .team-box.terra .team-badge {
+    background: var(--terra-soft);
+    color: var(--terra);
+  }
+  .team-box.gold .team-badge {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+  .flight-leg {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .flight-box {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .flight-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .flight-code {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--teal);
+    font-weight: 700;
+  }
+  .flight-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .flight-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* Route Map Poster */
+  .map-card {
+    margin-top: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .map-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .map-cap {
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Weather */
+  .section-title {
+    margin: 20px 0 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .section-title h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .section-title span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .wx-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 600px) {
+    .wx-strip {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 4px;
+    }
+    .wx-day {
+      flex: 0 0 112px;
+      scroll-snap-align: start;
+    }
+  }
+  .wx-day {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .wx-day.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .wx-d { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .wx-city { font-size: 11px; color: var(--teal); font-weight: 600; margin-top: 1px; }
+  .wx-ico { font-size: 22px; margin: 4px 0; line-height: 1.1; }
+  .wx-temp { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; }
+  .wx-rain { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .wx-tip {
+    margin-top: 8px;
+    background: var(--gold-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+  .wx-attr {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+  }
+  .wx-attr a { color: var(--muted); text-decoration: none; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px 0;
+    margin: 14px 0 10px;
+    min-width: 0;
+  }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+
+  /* Day Cards */
+  .day-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .day-grid.all-view {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .day-photo-wrap {
+    position: relative;
+    width: 100%;
+    height: 155px;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .day-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .day-photo-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(19, 93, 102, 0.88);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .day-photo-wx {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(20, 23, 24, 0.72);
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+  .day-body {
+    padding: 14px 15px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    flex: 1;
+  }
+  .day-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .day-wx-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .sub-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 5px;
+  }
+  .spot-list {
+    margin: 0;
+    padding: 0 0 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .food-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .food-tag {
+    font-size: 12px;
+    background: var(--gold-soft);
+    color: var(--ink);
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+  .hotel-box {
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px dashed var(--line);
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg);
+  }
+  .day-links {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 4px;
+  }
+  .spot-link {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 5px 9px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  /* Tourism Info Guides */
+  .info-card {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+  }
+  .guide-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .guide-item {
+    display: block;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+  }
+  .guide-item strong {
+    display: block;
+    font-size: 13px;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+  .guide-item span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .poster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .poster-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px;
+    cursor: pointer;
+    font: inherit;
+  }
+  .poster-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 8px;
+    display: block;
+  }
+  .poster-item strong {
+    font-size: 12.5px;
+    color: var(--teal);
+  }
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.86);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal.open { display: flex; }
+  .modal-inner {
+    max-width: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .modal-inner img {
+    max-width: 100%;
+    max-height: 82vh;
+    border-radius: 10px;
+    object-fit: contain;
+  }
+  .modal-close {
+    background: #fff;
+    color: #111;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">XIAMEN &amp; ZHANGZHOU · 4N5D TRAVEL BOARD</div>
+        <h1>샤먼 &amp; 장저우 4박 5일</h1>
+        <div class="dates">2026.12.13 (일) – 12.17 (목) · 토루 · 고성 · 구랑위</div>
+      </div>
+      <div class="dday-pill" id="ddayPill">D-5</div>
+    </div>
+  </section>
+
+  <div class="map-card">
+    <img src="route-map.jpg" alt="샤먼 장저우 4박 5일 여행 동선 지도">
+    <div class="map-cap">
+      <span>🗺️ 샤먼 가오치 공항 → 장저우 남정 토루 → 장저우 고성 → 샤먼 중산로 · 구랑위</span>
+      <span>총 4박 5일</span>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>🌤️ 여행 기간 날씨 &amp; 옷차림</h2>
+    <span>12.08 조회 기준</span>
+  </div>
+  <div class="wx-strip" id="wxStrip"></div>
+  <div class="wx-tip">
+    <strong>옷차림 &amp; 우산 팁:</strong> 장저우·샤먼 낮 <strong>18~23°C</strong>로 포근한 가을 날씨(긴팔 + 가벼운 바람막이), 밤엔 <strong>14~18°C</strong>로 선선해요. 12/13·14·16·17 이슬비 예보가 있어 <strong>접이식 우산</strong>을 꼭 챙기세요! (출·귀국 날 인천은 영하권이라 두꺼운 패딩은 기내·캐리어 보관 추천)
+  </div>
+  <div class="wx-attr"><a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a></div>
+
+  <div class="tabs" id="dayTabs">
+    <button class="tab-btn active" data-day="all">전체 일정</button>
+    <button class="tab-btn" data-day="1">DAY 1 · 12/13</button>
+    <button class="tab-btn" data-day="2">DAY 2 · 12/14</button>
+    <button class="tab-btn" data-day="3">DAY 3 · 12/15</button>
+    <button class="tab-btn" data-day="4">DAY 4 · 12/16</button>
+    <button class="tab-btn" data-day="5">DAY 5 · 12/17</button>
+  </div>
+
+  <div class="day-grid all-view" id="dayGrid"></div>
+
+  <section class="info-card">
+    <div class="sub-label">🔗 관광 정보 &amp; 실용 가이드</div>
+    <div class="guide-list">
+      <a class="guide-item" href="https://wayschina.com/ko/articles/xiamen-and-fujian-coastal-guide">
+        <strong>샤먼 · 구랑위 페리 &amp; 명소 가이드 ↗</strong>
+        <span>구랑위 페리 예매·부두, 일광암·숙장화원 입장료, 남보타사·중산로 안내</span>
+      </a>
+      <a class="guide-item" href="https://kr.trip.com/moments/detail/nanjing-county-2672-150307053/">
+        <strong>장저우 고성 · 남정 토루 여행 가이드 ↗</strong>
+        <span>윈수이야오 고진, 화이위안루·허구이루, 장저우 고성 핵심 코스</span>
+      </a>
+      <a class="guide-item" href="https://kr.trip.com/tripplanner/xiamen-21-zhangzhou-334-quanzhou-243-9days-itinerary-10003674031/">
+        <strong>푸젠성 명소 상세 정보 (트립닷컴) ↗</strong>
+        <span>증조안·운수요·장저우 고성 위치 및 운영 정보</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="info-card">
+    <div class="sub-label">🖼️ 원본 여행 포스터 (탭해서 크게 보기)</div>
+    <div class="poster-grid">
+      <button type="button" class="poster-item" onclick="openPoster('poster-schedule.jpg', '원본 포스터 1 · 일자별 상세 일정표')">
+        <img src="poster-schedule.jpg" alt="샤먼 장저우 4박 5일 일정표 원본">
+        <strong>원본 포스터 1 · 일자별 상세 일정표 ↗</strong>
+      </button>
+      <button type="button" class="poster-item" onclick="openPoster('poster-overview.jpg', '원본 포스터 2 · 동선 지도 &amp; 항공편')">
+        <img src="poster-overview.jpg" alt="샤먼 장저우 4박 5일 동선·항공 원본">
+        <strong>원본 포스터 2 · 동선 지도 &amp; 항공편 ↗</strong>
+      </button>
+    </div>
+  </section>
+
+  <div class="modal" id="posterModal" onclick="closePoster()">
+    <div class="modal-inner" onclick="event.stopPropagation()">
+      <img id="modalImg" src="" alt="">
+      <button type="button" class="modal-close" onclick="closePoster()">닫기 ✕</button>
+    </div>
+  </div>
+
+  <section class="flights-card">
+    <div class="sub-label">✈️ 팀별 항공 일정 (12.13 일 – 12.17 목)</div>
+    <div class="team-list">
+      <div class="team-box">
+        <span class="team-badge">배숌팀 · 대한항공</span>
+        <div class="flight-leg">
+          <div class="flight-head"><span>가는 편 · 12.13 (일)</span><span class="flight-code">KE125</span></div>
+          <div class="flight-route"><span>ICN 인천</span><span>→</span><span>XMN 샤먼</span></div>
+          <div class="flight-sub"><span>10:05 출발</span><span>12:30 도착</span></div>
+        </div>
+        <div class="flight-leg">
+          <div class="flight-head"><span>오는 편 · 12.17 (목)</span><span class="flight-code">KE126</span></div>
+          <div class="flight-route"><span>XMN 샤먼</span><span>→</span><span>ICN 인천</span></div>
+          <div class="flight-sub"><span>13:40 출발</span><span>귀국편</span></div>
+        </div>
+      </div>
+
+      <div class="team-box terra">
+        <span class="team-badge">티숌 · 대한항공 / 샤먼항공</span>
+        <div class="flight-leg">
+          <div class="flight-head"><span>가는 편 · 12.13 (일)</span><span class="flight-code">KE125</span></div>
+          <div class="flight-route"><span>ICN 인천</span><span>→</span><span>XMN 샤먼</span></div>
+          <div class="flight-sub"><span>10:05 출발</span><span>12:30 도착</span></div>
+        </div>
+        <div class="flight-leg">
+          <div class="flight-head"><span>오는 편 · 12.17 (목)</span><span class="flight-code">MF871</span></div>
+          <div class="flight-route"><span>XMN 샤먼</span><span>→</span><span>ICN 인천</span></div>
+          <div class="flight-sub"><span>08:35 출발</span><span>12:20 도착</span></div>
+        </div>
+      </div>
+
+      <div class="team-box gold">
+        <span class="team-badge">셀린 · 부산 이스타항공</span>
+        <div class="flight-leg">
+          <div class="flight-head"><span>가는 편 · 12.13 (일)</span><span class="flight-code">ZE975</span></div>
+          <div class="flight-route"><span>PUS 부산</span><span>→</span><span>XMN 샤먼</span></div>
+          <div class="flight-sub"><span>11:00 출발</span><span>12:50 도착</span></div>
+        </div>
+        <div class="flight-leg">
+          <div class="flight-head"><span>오는 편 · 12.17 (목)</span><span class="flight-code">ZE976</span></div>
+          <div class="flight-route"><span>XMN 샤먼</span><span>→</span><span>PUS 부산</span></div>
+          <div class="flight-sub"><span>13:55 출발</span><span>16:55 도착</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const DAYS = [
+  {
+    day: 1,
+    date: "12.13 (일)",
+    city: "장저우 남정현",
+    img: "day1.jpg",
+    title: "샤먼 도착 & 장저우 남정현 (토루와 고진 정취)",
+    wxIcon: "🌥️",
+    wxText: "18~23°C",
+    wxSub: "낮 구름 · 밤 이슬비 50%",
+    spots: [
+      "12:30 샤먼 가오치 공항 도착(KE125) → 장저우 남정현 이동",
+      "윈수이야오 고진 (云水谣): 천년 반얀트리·수변 돌다리·물레방아 산책",
+      "화이위안루 & 허구이루: 세계유산 원형·방형 토루(土楼) 내부 탐방",
+      "토루 야경 산책: 밤 홍등이 켜지는 낭만적인 고진 야경 감상"
+    ],
+    foods: ["토루 현지 가정식", "고진 길거리 차·간식"],
+    hotel: "그랜드 스카이라이트 인터내셔널 호텔 링보 (장저우 남정현)",
+    links: [
+      { label: "📍 윈수이야오 지도", url: "https://www.google.com/maps/search/?api=1&query=Yunshuiyao+Ancient+Town+Nanjing+Zhangzhou" },
+      { label: "🏨 호텔 위치", url: "https://www.google.com/maps/search/?api=1&query=Grand+Skylight+International+Hotel+Lingbo+Nanjing" }
+    ]
+  },
+  {
+    day: 2,
+    date: "12.14 (월)",
+    city: "장저우 시내",
+    img: "day2.jpg",
+    title: "장저우 역사 문화 & 고성 탐방 (천년 고성과 현지 미식)",
+    wxIcon: "🌦️",
+    wxText: "17~21°C",
+    wxSub: "이슬비 67% · 우산 챙기기",
+    spots: [
+      "장저우 고성 (漳州古城): 명·청 시대 전통 석패방과 붉은 벽돌 고택 거리",
+      "장저우 홍색 고성 옛 골목 투어, 문묘 & 가라오 옛 거리",
+      "장저우 시내 이동 & 저녁 구룡강 야경·야시장 산책"
+    ],
+    foods: ["로우종 (粽子)", "루맨 (卤面)", "전통 과자", "사궈 (砂锅) 요리"],
+    hotel: "더블트리 바이 힐튼 장저우",
+    links: [
+      { label: "📍 장저우 고성 지도", url: "https://www.google.com/maps/search/?api=1&query=Zhangzhou+Ancient+City+Fujian" },
+      { label: "🏨 더블트리 힐튼", url: "https://www.google.com/maps/search/?api=1&query=DoubleTree+by+Hilton+Zhangzhou" }
+    ]
+  },
+  {
+    day: 3,
+    date: "12.15 (화)",
+    city: "샤먼 중산로",
+    img: "day3.jpg",
+    title: "샤먼 복귀 & 중산로 보행자 거리 (이국적인 번화가와 해안)",
+    wxIcon: "⛅",
+    wxText: "14~18°C",
+    wxSub: "구름 조금 0% · 야외 산책 베스트",
+    spots: [
+      "샤먼 복귀 & 중산로 보행자 거리 (中山路) 동남아풍 기루 아케이드 상점가",
+      "바이청 해변 & 환도루 해안선: 바다 전망 산책, 해상 산책로",
+      "중산로 보행자 거리 야경: 화려한 네온사인과 활기찬 보행가 투어"
+    ],
+    foods: ["해산물 구이", "사차면 (沙茶面)", "굴전 (해려전/蚵仔煎)", "망고 디저트"],
+    hotel: "머큐어 호텔 중산로 보행자 거리 시뷰",
+    links: [
+      { label: "📍 중산로 보행자 거리", url: "https://www.google.com/maps/search/?api=1&query=Zhongshan+Road+Pedestrian+Street+Xiamen" },
+      { label: "🏖️ 바이청 해변", url: "https://www.google.com/maps/search/?api=1&query=Baicheng+Beach+Xiamen" }
+    ]
+  },
+  {
+    day: 4,
+    date: "12.16 (수)",
+    city: "샤먼 구랑위",
+    img: "day4.jpg",
+    title: "구랑위 섬 & 샤먼 핵심 명소 (피아노 섬과 유서 깊은 사찰)",
+    wxIcon: "🌦️",
+    wxText: "15~23°C",
+    wxSub: "구름 조금 · 밤 이슬비 43%",
+    spots: [
+      "구랑위 섬 (鼓浪屿) 페리 탑승 & 서양식 영사관 건축물 탐방",
+      "일광암 (日光岩): 섬 정상에서 샤먼 해안·구랑위 전경 조망",
+      "숙장화원 (菽庄花园) & 피아노 박물관 해안 정원 산책",
+      "남보타사 (南普陀寺): 천년 고찰의 고즈넉한 분위기와 오로봉 전망",
+      "증조안 (曾厝垵): 아기자기한 예술 상점과 활기찬 먹거리 야시장"
+    ],
+    foods: ["구랑위 파이", "해산물 요리", "망고 스무디", "남보타사 사찰 채식 만두"],
+    hotel: "머큐어 호텔 중산로 보행자 거리 시뷰",
+    links: [
+      { label: "📍 구랑위 섬 지도", url: "https://www.google.com/maps/search/?api=1&query=Gulangyu+Island+Xiamen" },
+      { label: "🛕 남보타사", url: "https://www.google.com/maps/search/?api=1&query=Nanputuo+Temple+Xiamen" },
+      { label: "🏮 증조안", url: "https://www.google.com/maps/search/?api=1&query=Zengcuoan+Xiamen" }
+    ]
+  },
+  {
+    day: 5,
+    date: "12.17 (목)",
+    city: "샤먼→인천",
+    img: "day5.jpg",
+    title: "아침 산책, 쇼핑 & 귀국",
+    wxIcon: "🌦️",
+    wxText: "18~20°C",
+    wxSub: "흐림 · 가끔 이슬비 67%",
+    spots: [
+      "중산로 골목 아침 산책 & 현지 조식(샤오츠) 체험",
+      "바다를 바라보며 모닝 커피 & 기념품 쇼핑 (우롱차·파이·공예품)",
+      "가오치 국제공항 이동 → 13:40 인천행 KE126 탑승 귀국"
+    ],
+    foods: ["로컬 조식 (샤오츠)", "샤먼 우롱차", "디저트"],
+    hotel: "여행 마무리 & 인천 귀국",
+    links: [
+      { label: "✈️ 샤먼 가오치 공항", url: "https://www.google.com/maps/search/?api=1&query=Xiamen+Gaoqi+International+Airport" }
+    ]
+  }
+];
+
+function updateDday() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const start = new Date(2026, 11, 13);
+  const end = new Date(2026, 11, 17);
+  const diff = Math.round((start - today) / 86400000);
+  const pill = document.getElementById("ddayPill");
+  if (diff > 0) pill.textContent = "출발 D-" + diff;
+  else if (today <= end) pill.textContent = "DAY " + (Math.round((today - start) / 86400000) + 1) + " 여행 중";
+  else pill.textContent = "여행 완료";
+}
+
+let activeDay = sessionStorage.getItem("xmn_active_day") || "all";
+
+function renderWeather() {
+  const el = document.getElementById("wxStrip");
+  el.innerHTML = DAYS.map(d => `
+    <div class="wx-day ${String(activeDay) === String(d.day) ? 'active' : ''}" data-day="${d.day}">
+      <div class="wx-d">${d.date}</div>
+      <div class="wx-city">${d.city}</div>
+      <div class="wx-ico">${d.wxIcon}</div>
+      <div class="wx-temp">${d.wxText}</div>
+      <div class="wx-rain">${d.wxSub.split('·')[0].trim()}</div>
+    </div>
+  `).join("");
+  el.querySelectorAll(".wx-day").forEach(card => {
+    card.addEventListener("click", () => {
+      activeDay = card.dataset.day;
+      sessionStorage.setItem("xmn_active_day", activeDay);
+      renderAll();
+    });
+  });
+}
+
+function renderDays() {
+  const grid = document.getElementById("dayGrid");
+  const list = activeDay === "all" ? DAYS : DAYS.filter(d => String(d.day) === String(activeDay));
+  grid.className = "day-grid" + (activeDay === "all" ? " all-view" : "");
+  grid.innerHTML = list.map(d => `
+    <article class="day-card">
+      <div class="day-photo-wrap">
+        <img src="${d.img}" alt="${d.title}">
+        <span class="day-photo-badge">DAY ${d.day} · ${d.date}</span>
+        <span class="day-photo-wx">${d.wxIcon} ${d.wxText}</span>
+      </div>
+      <div class="day-body">
+        <div>
+          <h3 class="day-title">${d.title}</h3>
+          <div class="day-wx-sub">${d.city} · ${d.wxSub}</div>
+        </div>
+
+        <div>
+          <div class="sub-label">📍 볼거리 &amp; 즐길거리</div>
+          <ul class="spot-list">
+            ${d.spots.map(s => `<li>${s}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div>
+          <div class="sub-label">🍜 로컬 미식</div>
+          <div class="food-tags">${d.foods.map(f => `<span class="food-tag">${f}</span>`).join("")}</div>
+        </div>
+
+        <div class="hotel-box">
+          <span>🏨</span>
+          <div><strong>숙소</strong> · ${d.hotel}</div>
+        </div>
+
+        <div class="day-links">
+          ${d.links.map(l => `<a class="spot-link" href="${l.url}">${l.label} ↗</a>`).join("")}
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function syncTabs() {
+  document.querySelectorAll("#dayTabs .tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.day === String(activeDay));
+  });
+}
+
+document.querySelectorAll("#dayTabs .tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeDay = btn.dataset.day;
+    sessionStorage.setItem("xmn_active_day", activeDay);
+    renderAll();
+  });
+});
+
+function openPoster(src, alt) {
+  const m = document.getElementById("posterModal");
+  const img = document.getElementById("modalImg");
+  img.src = src;
+  img.alt = alt;
+  m.classList.add("open");
+}
+function closePoster() {
+  document.getElementById("posterModal").classList.remove("open");
+}
+
+function renderAll() {
+  updateDday();
+  syncTabs();
+  renderWeather();
+  renderDays();
+}
+
+renderAll();
+</script>
+</body>
+</html>
