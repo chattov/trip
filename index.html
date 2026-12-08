@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="샤먼·장저우">
+<meta name="theme-color" content="#135D66">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>샤먼 &amp; 장저우 4박 5일</title>
 <style>
   :root {
@@ -474,6 +480,56 @@
     font-size: 12px;
     color: var(--muted);
   }
+  .pack-card {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+  }
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .pack-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .pack-item.checked {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .pack-item.checked .pack-txt {
+    text-decoration: line-through;
+    opacity: 0.8;
+  }
+  .chk {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.8px solid var(--teal);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--surface);
+  }
+  .pack-item.checked .chk {
+    background: var(--teal);
+    color: #fff;
+  }
   .poster-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -583,6 +639,11 @@
   </div>
 
   <div class="day-grid all-view" id="dayGrid"></div>
+
+  <section class="pack-card">
+    <div class="sub-label">🎒 출발 전 준비물 체크리스트 (기기별 개별 저장)</div>
+    <div class="pack-grid" id="packGrid"></div>
+  </section>
 
   <section class="info-card">
     <div class="sub-label">🔗 관광 정보 &amp; 실용 가이드</div>
@@ -884,11 +945,42 @@ function closePoster() {
   document.getElementById("posterModal").classList.remove("open");
 }
 
+const PACKS = [
+  { id: "p_1", text: "여권 & 항공권 E-티켓" },
+  { id: "p_2", text: "접이식 우산 (현지 밤 이슬비 예보)" },
+  { id: "p_3", text: "얇은 긴팔·바람막이 (14~23°C) + 출귀국 패딩" },
+  { id: "p_4", text: "보조배터리 (기내 반입!) & 충전 케이블·어댑터" },
+  { id: "p_5", text: "알리페이·위챗페이 카드 연동 & eSIM/로밍" },
+  { id: "p_6", text: "상비약·개인 세면도구·편한 운동화" }
+];
+
+function getPack(id) {
+  return localStorage.getItem("xmn_pack_" + id) === "1";
+}
+function togglePack(id) {
+  localStorage.setItem("xmn_pack_" + id, getPack(id) ? "0" : "1");
+  renderPack();
+}
+function renderPack() {
+  const el = document.getElementById("packGrid");
+  el.innerHTML = PACKS.map(p => {
+    const ok = getPack(p.id);
+    return `<div class="pack-item ${ok ? 'checked' : ''}" data-id="${p.id}">
+      <span class="chk">${ok ? '✓' : ''}</span>
+      <span class="pack-txt">${p.text}</span>
+    </div>`;
+  }).join("");
+  el.querySelectorAll(".pack-item").forEach(li => {
+    li.addEventListener("click", () => togglePack(li.dataset.id));
+  });
+}
+
 function renderAll() {
   updateDday();
   syncTabs();
   renderWeather();
   renderDays();
+  renderPack();
 }
 
 renderAll();
