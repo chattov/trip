@@ -434,6 +434,43 @@
     color: #fff;
   }
 
+  .food-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .food-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .food-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+  }
+  .food-card-body {
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .food-card-body strong {
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .food-card-body span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
   /* Tourism Guides & Posters */
   .guide-list {
     display: grid;
@@ -654,21 +691,69 @@
   <div class="pack-grid" id="packGrid"></div>
 
   <div class="sec-head">
-    <h2>관광 정보 가이드</h2>
-    <span>실용 링크</span>
+    <h2>로컬 미식 가이드</h2>
+    <span>사진 &amp; 맛집 찾기</span>
+  </div>
+  <div class="food-card-grid">
+    <a class="food-card" href="https://www.google.com/maps/search/?api=1&query=Xiamen+Zhongshan+Road+Shacha+Noodles">
+      <img src="food-shacha.jpg" alt="샤먼 사차면">
+      <div class="food-card-body">
+        <strong>사차면 (沙茶面) ↗</strong>
+        <span>땅콩·건새우 풍미의 진한 국물에 해산물·어묵을 얹는 샤먼 대표 국수</span>
+      </div>
+    </a>
+    <a class="food-card" href="https://www.google.com/maps/search/?api=1&query=Xiamen+Oyster+Omelette">
+      <img src="food-oyster.jpg" alt="해려전 굴전">
+      <div class="food-card-body">
+        <strong>해려전 · 굴전 (蚵仔煎) ↗</strong>
+        <span>쫀득한 고구마 전분과 신선한 굴·달걀을 지져 달콤짭짤한 소스를 얹은 요리</span>
+      </div>
+    </a>
+    <a class="food-card" href="https://www.google.com/maps/search/?api=1&query=Zhangzhou+Xiamen+Zongzi">
+      <img src="food-zongzi.jpg" alt="로우종">
+      <div class="food-card-body">
+        <strong>로우종 (肉粽) ↗</strong>
+        <span>대나무 잎에 찹쌀·양념 돼지고기·표고·땅콩을 싸서 쪄낸 민난 전통 찰밥</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="sec-head">
+    <h2>관광지별 정보 링크</h2>
+    <span>운영 시간 · 후기 · 안내</span>
   </div>
   <div class="guide-list">
-    <a class="guide-item" href="https://wayschina.com/ko/articles/xiamen-and-fujian-coastal-guide">
-      <strong>샤먼 · 구랑위 페리 &amp; 명소 가이드 ↗</strong>
-      <span>구랑위 페리 예매·부두, 일광암·숙장화원 입장료, 남보타사·중산로 안내</span>
+    <a class="guide-item" href="https://ko.wikipedia.org/wiki/%ED%91%B8%EC%A0%A0_%ED%86%A0%EB%A3%A8">
+      <strong>전라갱 · 화이위안루 · 푸젠 토루 ↗</strong>
+      <span>유네스코 세계유산 토루 건축과 남정현 4채1탕·윈수이야오 안내</span>
     </a>
-    <a class="guide-item" href="https://kr.trip.com/moments/detail/nanjing-county-2672-150307053/">
-      <strong>장저우 고성 · 남정 토루 가이드 ↗</strong>
-      <span>윈수이야오 고진, 화이위안루·허구이루, 장저우 고성 핵심 코스</span>
+    <a class="guide-item" href="https://kr.trip.com/travel-guide/destination/zhangzhou-334/">
+      <strong>장저우 고성 &amp; 남정 어트랙션 ↗</strong>
+      <span>장저우 고성·윈수이야오·전라갱 토루군 트립닷컴 상세 정보</span>
     </a>
-    <a class="guide-item" href="https://kr.trip.com/tripplanner/xiamen-21-zhangzhou-334-quanzhou-243-9days-itinerary-10003674031/">
-      <strong>푸젠성 명소 상세 정보 (트립닷컴) ↗</strong>
-      <span>증조안·운수요·장저우 고성 위치 및 운영 정보</span>
+    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/zhongshanlu-pedestrian-street-10524164">
+      <strong>중산로 보행자 거리 (中山路) ↗</strong>
+      <span>남양풍 기루 거리·야경·먹거리 운영 정보 및 후기</span>
+    </a>
+    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/kulangsu-10524162/">
+      <strong>구랑위 섬 (鼓浪嶼) ↗</strong>
+      <span>페리 선착장·입도 방법·핵심 도보 코스 안내</span>
+    </a>
+    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/sunlight-rock-75844/">
+      <strong>일광암 (日光岩) ↗</strong>
+      <span>구랑위 최고봉 전망대 운영 시간 및 티켓 정보</span>
+    </a>
+    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/shuzhuang-garden-75845/">
+      <strong>숙장화원 &amp; 피아노박물관 ↗</strong>
+      <span>바다를 품은 해변 정원·고전 피아노 박물관 안내</span>
+    </a>
+    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/nanputuo-temple-75843/">
+      <strong>남보타사 (南普陀寺) ↗</strong>
+      <span>무료 입장·예약 안내·오로봉 등산로 및 사찰 채식 정보</span>
+    </a>
+    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen-21/tourist-attractions/">
+      <strong>증조안 &amp; 샤먼 명소 전체 ↗</strong>
+      <span>증조안·바이청 해변·중구 케이블카 등 샤먼 명소 모아보기</span>
     </a>
   </div>
 
