@@ -350,6 +350,24 @@
     gap: 6px;
     font-size: 13.5px;
   }
+  .place-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .place-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(27, 107, 130, 0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
   .food-tags {
     display: flex;
     flex-wrap: wrap;
@@ -357,10 +375,16 @@
   }
   .food-tag {
     font-size: 12px;
-    background: var(--surface-2);
-    color: var(--ink);
+    background: var(--warm-soft);
+    color: var(--warm);
     padding: 4px 10px;
     border-radius: 999px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border: 1px solid rgba(194, 114, 69, 0.25);
   }
   .hotel-line {
     padding-top: 10px;
@@ -845,7 +869,14 @@ const DAYS = [
       "화이위안루 & 허구이루: 세계유산 원형·방형 토루(土楼) 내부 탐방",
       "토루 야경 산책: 밤 홍등이 켜지는 고진 야경 감상"
     ],
-    foods: ["토루 현지 가정식", "고진 길거리 차·간식"],
+    places: [
+      { label: "윈수이야오 고진", url: "https://kr.trip.com/things-to-do/experiences/zhangzhou-attractions/" },
+      { label: "화이위안루 · 허구이루 (푸젠 토루)", url: "https://ko.wikipedia.org/wiki/%ED%91%B8%EC%A0%A0_%ED%86%A0%EB%A3%A8" }
+    ],
+    foods: [
+      { label: "토루 현지 가정식", url: "https://www.google.com/maps/search/?api=1&query=Yunshuiyao+Nanjing+Zhangzhou+restaurant" },
+      { label: "고진 길거리 차·간식", url: "https://www.google.com/maps/search/?api=1&query=Yunshuiyao+Ancient+Town+tea" }
+    ],
     hotel: "그랜드 스카이라이트 인터내셔널 호텔 링보 (장저우 남정현)",
     links: [
       { label: "윈수이야오 지도", url: "https://www.google.com/maps/search/?api=1&query=Yunshuiyao+Ancient+Town+Nanjing+Zhangzhou" },
@@ -866,7 +897,16 @@ const DAYS = [
       "장저우 홍색 고성 옛 골목 투어, 문묘 & 가라오 옛 거리",
       "장저우 시내 이동 & 저녁 구룡강 야경·야시장 산책"
     ],
-    foods: ["로우종 (粽子)", "루맨 (卤面)", "전통 과자", "사궈 (砂锅) 요리"],
+    places: [
+      { label: "장저우 고성 (漳州古城)", url: "https://kr.trip.com/travel-guide/destination/zhangzhou-334/" },
+      { label: "문묘 · 가라오 옛 거리", url: "https://kr.trip.com/things-to-do/experiences/zhangzhou-attractions/" }
+    ],
+    foods: [
+      { label: "로우종 (肉粽)", url: "https://www.google.com/maps/search/?api=1&query=Zhangzhou+Ancient+City+Zongzi" },
+      { label: "루맨 (卤面)", url: "https://www.google.com/maps/search/?api=1&query=Zhangzhou+Ancient+City+Lumian" },
+      { label: "전통 과자", url: "https://www.google.com/maps/search/?api=1&query=Zhangzhou+Ancient+City+snacks" },
+      { label: "사궈 (砂锅) 요리", url: "https://www.google.com/maps/search/?api=1&query=Zhangzhou+Ancient+City+restaurant" }
+    ],
     hotel: "더블트리 바이 힐튼 장저우",
     links: [
       { label: "장저우 고성 지도", url: "https://www.google.com/maps/search/?api=1&query=Zhangzhou+Ancient+City+Fujian" },
@@ -887,7 +927,16 @@ const DAYS = [
       "바이청 해변 & 환도루 해안선: 바다 전망 산책, 해상 산책로",
       "중산로 보행자 거리 야경: 화려한 네온사인 보행가 투어"
     ],
-    foods: ["해산물 구이", "사차면 (沙茶面)", "굴전 (해려전/蚵仔煎)", "망고 디저트"],
+    places: [
+      { label: "중산로 보행자 거리", url: "https://kr.trip.com/travel-guide/attraction/xiamen/zhongshanlu-pedestrian-street-10524164" },
+      { label: "바이청 해변 & 환도루", url: "https://kr.trip.com/travel-guide/attraction/xiamen-21/tourist-attractions/" }
+    ],
+    foods: [
+      { label: "해산물 구이", url: "https://www.google.com/maps/search/?api=1&query=Xiamen+Zhongshan+Road+seafood" },
+      { label: "사차면 (沙茶面)", url: "https://www.google.com/maps/search/?api=1&query=Xiamen+Zhongshan+Road+Shacha+Noodles" },
+      { label: "굴전 (해려전/蚵仔煎)", url: "https://www.google.com/maps/search/?api=1&query=Xiamen+Zhongshan+Road+Oyster+Omelette" },
+      { label: "망고 디저트", url: "https://www.google.com/maps/search/?api=1&query=Xiamen+Zhongshan+Road+mango+dessert" }
+    ],
     hotel: "머큐어 호텔 중산로 보행자 거리 시뷰",
     links: [
       { label: "중산로 보행자 거리", url: "https://www.google.com/maps/search/?api=1&query=Zhongshan+Road+Pedestrian+Street+Xiamen" },
@@ -910,7 +959,19 @@ const DAYS = [
       "남보타사 (南普陀寺): 천년 고찰의 고즈넉한 분위기와 오로봉 전망",
       "증조안 (曾厝垵): 아기자기한 예술 상점과 활기찬 먹거리 야시장"
     ],
-    foods: ["구랑위 파이", "해산물 요리", "망고 스무디", "남보타사 사찰 채식 만두"],
+    places: [
+      { label: "구랑위 섬", url: "https://kr.trip.com/travel-guide/attraction/xiamen/kulangsu-10524162/" },
+      { label: "일광암", url: "https://kr.trip.com/travel-guide/attraction/xiamen/sunlight-rock-75844/" },
+      { label: "숙장화원 & 피아노박물관", url: "https://kr.trip.com/travel-guide/attraction/xiamen/shuzhuang-garden-75845/" },
+      { label: "남보타사", url: "https://kr.trip.com/travel-guide/attraction/xiamen/nanputuo-temple-75843/" },
+      { label: "증조안", url: "https://kr.trip.com/travel-guide/attraction/xiamen-21/tourist-attractions/" }
+    ],
+    foods: [
+      { label: "구랑위 파이", url: "https://www.google.com/maps/search/?api=1&query=Gulangyu+Xiamen+pie+bakery" },
+      { label: "해산물 요리", url: "https://www.google.com/maps/search/?api=1&query=Zengcuoan+Xiamen+seafood" },
+      { label: "망고 스무디", url: "https://www.google.com/maps/search/?api=1&query=Gulangyu+Xiamen+mango+smoothie" },
+      { label: "남보타사 사찰 채식 만두", url: "https://www.google.com/maps/search/?api=1&query=Nanputuo+Temple+vegetarian+food" }
+    ],
     hotel: "머큐어 호텔 중산로 보행자 거리 시뷰",
     links: [
       { label: "구랑위 섬 지도", url: "https://www.google.com/maps/search/?api=1&query=Gulangyu+Island+Xiamen" },
@@ -932,7 +993,15 @@ const DAYS = [
       "바다를 바라보며 모닝 커피 & 기념품 쇼핑 (우롱차·파이·공예품)",
       "가오치 국제공항 이동 & 각 팀별 항공편으로 귀국"
     ],
-    foods: ["로컬 조식 (샤오츠)", "샤먼 우롱차", "디저트"],
+    places: [
+      { label: "중산로 골목", url: "https://kr.trip.com/travel-guide/attraction/xiamen/zhongshanlu-pedestrian-street-10524164" },
+      { label: "샤먼 가오치 공항", url: "https://www.google.com/maps/search/?api=1&query=Xiamen+Gaoqi+International+Airport" }
+    ],
+    foods: [
+      { label: "로컬 조식 (샤오츠)", url: "https://www.google.com/maps/search/?api=1&query=Xiamen+Zhongshan+Road+breakfast" },
+      { label: "샤먼 우롱차", url: "https://www.google.com/maps/search/?api=1&query=Xiamen+Zhongshan+Road+tea+shop" },
+      { label: "디저트", url: "https://www.google.com/maps/search/?api=1&query=Xiamen+Zhongshan+Road+dessert" }
+    ],
     hotel: "여행 마무리 & 인천·부산 귀국",
     links: [
       { label: "샤먼 가오치 공항", url: "https://www.google.com/maps/search/?api=1&query=Xiamen+Gaoqi+International+Airport" }
@@ -1029,8 +1098,15 @@ function renderDays() {
         </div>
 
         <div>
+          <div class="sub-label">방문지</div>
+          <div class="place-links">
+            ${d.places.map(p => `<a class="place-link" href="${p.url}">${p.label} ↗</a>`).join("")}
+          </div>
+        </div>
+
+        <div>
           <div class="sub-label">로컬 미식</div>
-          <div class="food-tags">${d.foods.map(f => `<span class="food-tag">${f}</span>`).join("")}</div>
+          <div class="food-tags">${d.foods.map(f => `<a class="food-tag" href="${f.url}">${f.label} ↗</a>`).join("")}</div>
         </div>
 
         <div class="hotel-line">
