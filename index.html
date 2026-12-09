@@ -566,6 +566,12 @@
     color: var(--warm);
     border: 1px solid rgba(194, 114, 69, 0.5);
   }
+  .nia-btn.accent { background: var(--accent); color: #fff; }
+  .nia-card.pay .nia-head-txt strong { color: var(--accent); }
+  .nia-card.pay .nia-tip-list strong { color: var(--accent); }
+  .nia-card.pay {
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  }
 
   /* Packing Checklist */
   .pack-grid {
@@ -946,6 +952,30 @@
     <span>기기별 개별 저장</span>
   </div>
   <div class="pack-grid" id="packGrid"></div>
+
+  <div class="sec-head">
+    <h2>현지 결제 팁</h2>
+    <span>카카오페이 · 알리페이</span>
+  </div>
+  <div class="nia-card pay">
+    <div class="nia-head">
+      <span class="nia-flag">💳</span>
+      <div class="nia-head-txt">
+        <strong>중국 결제 팁 · 카카오페이 ↔ 알리페이 자동 연동</strong>
+        <span>카카오페이가 알리페이와 자동 연동되어, 중국 현지에서 카카오페이로 바로 결제할 수 있어요</span>
+      </div>
+    </div>
+
+    <ul class="nia-tip-list">
+      <li>개인 용돈은 <strong>카카오페이머니</strong>에 넣어 두세요. 중국 현지 <strong>알리페이+ 로고 매장·노점</strong>에서 카카오페이로 바로 결제돼요.</li>
+      <li>결제 방식은 <strong>바코드 제시</strong> 또는 <strong>매장 QR 스캔</strong> 두 가지이고, 계좌 연결·충전을 미리 해두면 편해요.</li>
+    </ul>
+
+    <div class="nia-actions">
+      <a class="nia-btn accent" href="https://contents.kakaopay.com/contents/2323">카카오페이 해외결제 사용법 ↗</a>
+      <a class="nia-btn ghost" href="https://contents.kakaopay.com/contents/1040">중국에서 카카오페이로 결제하는 법 ↗</a>
+    </div>
+  </div>
 
   <div class="sec-head">
     <h2>로컬 미식 가이드</h2>
@@ -1345,7 +1375,7 @@ const PACKS = [
   { id: "p_2", text: "접이식 우산 (현지 밤 이슬비 예보)" },
   { id: "p_3", text: "얇은 긴팔·바람막이 (14~23°C) + 출귀국 패딩" },
   { id: "p_4", text: "보조배터리 (기내 반입!) & 충전 케이블·어댑터" },
-  { id: "p_5", text: "알리페이·위챗페이 카드 연동 & eSIM/로밍" },
+  { id: "p_5", text: "알리페이·카카오페이 연동·위챗페이 & eSIM/로밍" },
   { id: "p_6", text: "상비약·개인 세면도구·편한 운동화" }
 ];
 
