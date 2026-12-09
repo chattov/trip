@@ -413,6 +413,70 @@
     text-decoration: none;
   }
 
+  /* Online Arrival Card (NIA) */
+  .nia-banner {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--warm-soft);
+    border: 1px solid rgba(194, 114, 69, 0.32);
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .nia-flag { font-size: 22px; line-height: 1; }
+  .nia-body { flex: 1 1 200px; min-width: 0; }
+  .nia-body strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--warm);
+  }
+  .nia-body span {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.45;
+  }
+  .nia-body .nia-prep {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(194, 114, 69, 0.4);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .nia-cta {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--warm);
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .day-entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: var(--warm-soft);
+    border: 1px dashed rgba(194, 114, 69, 0.45);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--warm);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+
   /* Packing Checklist */
   .pack-grid {
     display: grid;
@@ -695,6 +759,16 @@
       <span>4박 5일 코스</span>
     </div>
   </div>
+
+  <a class="nia-banner" href="https://s.nia.gov.cn/ArrivalCardFillingPC/entry-registation-home">
+    <span class="nia-flag">🇨🇳</span>
+    <span class="nia-body">
+      <strong>출국 전 필수 · 중국 온라인 입국신고서</strong>
+      <span>중국 국가이민관리국 공식 사이트에서 출발 전 미리 작성 (무료) · 도착 후 현장 작성도 가능</span>
+      <span class="nia-prep">작성 전 미리 준비 · 여권 / 항공권 편명·출도착 날짜 / 숙박 주소 확인</span>
+    </span>
+    <span class="nia-cta">작성하기 ↗</span>
+  </a>
 
   <div class="sec-head">
     <h2>날씨 &amp; 옷차림</h2>
@@ -992,6 +1066,7 @@ const DAYS = [
       { label: "토루 현지 가정식", url: "https://kr.trip.com/things-to-do/experiences/zhangzhou-attractions/" },
       { label: "고진 길거리 차·간식", url: "https://kr.trip.com/travel-guide/destination/zhangzhou-334/" }
     ],
+    entry: { label: "입국 안내 · 중국 온라인 입국신고서 미리 작성", url: "https://s.nia.gov.cn/ArrivalCardFillingPC/entry-registation-home" },
     hotel: "그랜드 스카이라이트 인터내셔널 호텔 링보 (장저우 남정현)",
     links: [
       { label: "윈수이야오 지도", url: "https://uri.amap.com/search?keyword=%E4%BA%91%E6%B0%B4%E8%B0%A3%E6%99%AF%E5%8C%BA" },
@@ -1128,6 +1203,7 @@ const DAYS = [
 
 const PACKS = [
   { id: "p_1", text: "여권 & 항공권 E-티켓" },
+  { id: "p_7", text: "중국 온라인 입국신고서 작성 (출발 전 · 여권·편명·숙소 주소 미리 확인)" },
   { id: "p_2", text: "접이식 우산 (현지 밤 이슬비 예보)" },
   { id: "p_3", text: "얇은 긴팔·바람막이 (14~23°C) + 출귀국 패딩" },
   { id: "p_4", text: "보조배터리 (기내 반입!) & 충전 케이블·어댑터" },
@@ -1213,6 +1289,8 @@ function renderDays() {
             ${d.spots.map(s => `<li>${s}</li>`).join("")}
           </ul>
         </div>
+
+        ${d.entry ? `<a class="day-entry" href="${d.entry.url}">🛂 ${d.entry.label} ↗</a>` : ""}
 
         <div>
           <div class="sub-label">방문지</div>
