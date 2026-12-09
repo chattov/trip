@@ -477,6 +477,96 @@
     line-height: 1.4;
   }
 
+  /* Online Arrival Card detail card */
+  .nia-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .nia-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .nia-head-txt strong { display: block; font-size: 14px; color: var(--warm); }
+  .nia-head-txt span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .nia-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 7px;
+    letter-spacing: 0.02em;
+  }
+  .nia-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nia-chips span {
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(27, 107, 130, 0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .nia-hotel {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 12px 13px;
+  }
+  .nia-hotel-name { font-size: 13.5px; font-weight: 700; color: var(--ink); word-break: break-all; }
+  .nia-hotel-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .nia-addr {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--ink);
+    word-break: break-all;
+    line-height: 1.5;
+  }
+  .nia-addr-sub { font-size: 11.5px; color: var(--muted); }
+  .nia-copy {
+    margin-top: 9px;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .nia-tip-list {
+    margin: 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .nia-tip-list strong { color: var(--warm); font-weight: 700; }
+  .nia-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nia-btn {
+    flex: 1 1 130px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 11px;
+    background: var(--warm);
+    color: #fff;
+  }
+  .nia-btn.ghost {
+    background: transparent;
+    color: var(--warm);
+    border: 1px solid rgba(194, 114, 69, 0.5);
+  }
+
   /* Packing Checklist */
   .pack-grid {
     display: grid;
@@ -802,6 +892,54 @@
   </div>
 
   <div class="day-grid all-view" id="dayGrid"></div>
+
+  <div class="sec-head">
+    <h2>중국 입국신고서</h2>
+    <span>출발 전 작성 · 무료</span>
+  </div>
+  <div class="nia-card">
+    <div class="nia-head">
+      <span class="nia-flag">🇨🇳</span>
+      <div class="nia-head-txt">
+        <strong>중국 온라인 입국신고서</strong>
+        <span>중국 국가이민관리국 공식 · 종이 신고서 대신 미리 작성하고 QR코드로 입국</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="nia-label">작성 전 미리 준비</div>
+      <div class="nia-chips">
+        <span>여권</span>
+        <span>항공권 편명 · 출도착 날짜</span>
+        <span>숙박 주소</span>
+      </div>
+    </div>
+
+    <div class="nia-hotel">
+      <div class="nia-label">숙소 (체류 정보란에 입력)</div>
+      <div class="nia-hotel-name">厦门中山路步行街海景美居酒店</div>
+      <div class="nia-hotel-sub">머큐어 샤먼 중산로 시뷰 호텔</div>
+      <div class="nia-addr" id="niaAddr">福建省厦门市思明区鹭江道96号钻石海岸大厦</div>
+      <div class="nia-addr-sub">우편번호 361001</div>
+      <button type="button" class="nia-copy" onclick="copyNiaAddr(this)">주소 복사</button>
+    </div>
+
+    <div>
+      <div class="nia-label">작성 팁</div>
+      <ul class="nia-tip-list">
+        <li><strong>입국 72시간 이내</strong>부터 작성 가능 — 12/13 입국이면 <strong>12/10(목)</strong>부터</li>
+        <li>여권 촬영·업로드가 있어 <strong>모바일 작성 권장</strong> (한국어 오류가 있으면 영어 선택)</li>
+        <li>관광 무비자 → 비자 소지 <strong>NO</strong> · <strong>Visa-Free Entry</strong> 선택</li>
+        <li>완료 후 <strong>QR코드 다운로드·이메일 저장</strong> 모두 권장 · 성인은 각자 개별 작성</li>
+        <li>숙소가 여러 곳이면 입국일 첫 숙소로 작성 (12/13은 남정현 그랜드 스카이라이트)</li>
+      </ul>
+    </div>
+
+    <div class="nia-actions">
+      <a class="nia-btn" href="https://s.nia.gov.cn/ArrivalCardFillingPC/entry-registation-home">입국신고서 작성 ↗</a>
+      <a class="nia-btn ghost" href="https://m.blog.naver.com/iostour/224303815135">작성 방법 보기 ↗</a>
+    </div>
+  </div>
 
   <div class="sec-head">
     <h2>출발 전 준비물</h2>
@@ -1131,7 +1269,7 @@ const DAYS = [
     links: [
       { label: "중산로 보행자 거리", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E4%B8%AD%E5%B1%B1%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97" },
       { label: "바이청 해변", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E7%99%BD%E5%9F%8E%E6%B2%99%E6%BB%A9" },
-      { label: "머큐어 호텔", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E4%B8%AD%E5%B1%B1%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97%E7%BE%8E%E5%B1%85%E9%85%92%E5%BA%97" }
+      { label: "머큐어 호텔", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E4%B8%AD%E5%B1%B1%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97%E6%B5%B7%E6%99%AF%E7%BE%8E%E5%B1%85%E9%85%92%E5%BA%97" }
     ]
   },
   {
@@ -1168,7 +1306,7 @@ const DAYS = [
       { label: "구랑위 섬 지도", url: "https://uri.amap.com/search?keyword=%E9%BC%93%E6%B5%AA%E5%B1%BF" },
       { label: "남보타사", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E5%8D%97%E6%99%AE%E9%99%80%E5%AF%BA" },
       { label: "증조안", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E6%9B%BE%E5%8E%9D%E5%9E%B5" },
-      { label: "머큐어 호텔", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E4%B8%AD%E5%B1%B1%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97%E7%BE%8E%E5%B1%85%E9%85%92%E5%BA%97" }
+      { label: "머큐어 호텔", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E4%B8%AD%E5%B1%B1%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97%E6%B5%B7%E6%99%AF%E7%BE%8E%E5%B1%85%E9%85%92%E5%BA%97" }
     ]
   },
   {
@@ -1230,6 +1368,30 @@ function renderPack() {
   el.querySelectorAll(".pack-item").forEach(li => {
     li.addEventListener("click", () => togglePack(li.dataset.id));
   });
+}
+
+function copyNiaAddr(btn) {
+  const el = document.getElementById("niaAddr");
+  const txt = el ? el.textContent.trim() : "";
+  if (!txt) return;
+  const done = () => {
+    const prev = btn.textContent;
+    btn.textContent = "복사됨 ✓";
+    setTimeout(() => { btn.textContent = prev; }, 1600);
+  };
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  } else fallback();
 }
 
 function updateDday() {
