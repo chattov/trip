@@ -901,6 +901,33 @@
     outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
     outline-offset: 2px;
   }
+  button.food-card {
+    font: inherit; text-align: left; padding: 0; cursor: pointer; width: 100%;
+  }
+  button.food-tag { font: inherit; cursor: pointer; }
+  .food-modal { position: fixed; inset: 0; z-index: 60; }
+  .food-modal[hidden] { display: none; }
+  .food-modal-backdrop {
+    position: absolute; inset: 0; background: rgba(16, 28, 36, 0.55);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  }
+  .food-modal-card {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(420px, calc(100vw - 36px));
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 22px 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  }
+  .food-modal-card h3 {
+    margin: 0 36px 10px 0; font-family: 'Hahmlet', Georgia, serif;
+    font-size: 20px; color: var(--accent);
+  }
+  .food-modal-card p { margin: 0; font-size: 14.5px; line-height: 1.75; }
+  .food-modal-close {
+    position: absolute; top: 10px; right: 12px;
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 26px; line-height: 1; cursor: pointer; padding: 4px 8px;
+  }
   @media (max-width: 620px) {
     .wrap { padding-inline: 14px; }
     .food-card-grid { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
@@ -1052,69 +1079,69 @@
     <span>사진 · 지도에서 찾기</span>
   </div>
   <div class="food-card-grid">
-    <a class="food-card" href="https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E6%B2%99%E8%8C%B6%E9%9D%A2" target="_blank" rel="noopener noreferrer">
+    <button type="button" class="food-card" data-food="사차면 (沙茶面)">
       <img src="food-shacha.jpg" alt="샤먼 사차면" loading="lazy" decoding="async">
       <div class="food-card-body">
-        <strong>사차면 (沙茶面) ↗</strong>
+        <strong>사차면 (沙茶面)</strong>
         <span>땅콩·건새우 풍미의 진한 국물에 해산물·어묵을 얹는 샤먼 대표 국수</span>
       </div>
-    </a>
-    <a class="food-card" href="https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E8%9A%B5%E4%BB%94%E7%85%8E" target="_blank" rel="noopener noreferrer">
+    </button>
+    <button type="button" class="food-card" data-food="해려전 · 굴전 (蚵仔煎)">
       <img src="food-oyster.jpg" alt="해려전 굴전" loading="lazy" decoding="async">
       <div class="food-card-body">
-        <strong>해려전 · 굴전 (蚵仔煎) ↗</strong>
+        <strong>해려전 · 굴전 (蚵仔煎)</strong>
         <span>쫀득한 고구마 전분과 신선한 굴·달걀을 지져 달콤짭짤한 소스를 얹은 요리</span>
       </div>
-    </a>
-    <a class="food-card" href="https://uri.amap.com/search?keyword=%E6%BC%B3%E5%B7%9E%E8%82%89%E7%B2%BD" target="_blank" rel="noopener noreferrer">
+    </button>
+    <button type="button" class="food-card" data-food="로우종 (肉粽)">
       <img src="food-zongzi.jpg" alt="로우종" loading="lazy" decoding="async">
       <div class="food-card-body">
-        <strong>로우종 (肉粽) ↗</strong>
+        <strong>로우종 (肉粽)</strong>
         <span>대나무 잎에 찹쌀·양념 돼지고기·표고·땅콩을 싸서 쪄낸 민난 전통 찰밥</span>
       </div>
-    </a>
-    <a class="food-card" href="https://uri.amap.com/search?keyword=%E6%BC%B3%E5%B7%9E%E5%8D%A4%E9%9D%A2" target="_blank" rel="noopener noreferrer">
+    </button>
+    <button type="button" class="food-card" data-food="루맨 (卤面) · 사궈 요리">
       <img src="food-lumian.jpg" alt="루맨 국수" loading="lazy" decoding="async">
       <div class="food-card-body">
-        <strong>루맨 (卤面) · 사궈 요리 ↗</strong>
+        <strong>루맨 (卤面) · 사궈 요리</strong>
         <span>진한 간장 육수에 달걀·해산물·고기를 걸쭉하게 끓여 낸 장저우·푸젠 대표 면 요리</span>
       </div>
-    </a>
-    <a class="food-card" href="https://uri.amap.com/search?keyword=%E5%8D%97%E9%9D%96%E5%9C%9F%E6%A5%BC%E5%86%9C%E5%AE%B6%E8%8F%9C" target="_blank" rel="noopener noreferrer">
+    </button>
+    <button type="button" class="food-card" data-food="토루 현지 가정식 (하카 요리)">
       <img src="food-hakka.jpg" alt="토루 현지 가정식" loading="lazy" decoding="async">
       <div class="food-card-body">
-        <strong>토루 현지 가정식 (하카 요리) ↗</strong>
+        <strong>토루 현지 가정식 (하카 요리)</strong>
         <span>남정현 토루 마을에서 즐기는 산나물·죽순·토종닭 등 담백한 객가 가정식</span>
       </div>
-    </a>
-    <a class="food-card" href="https://uri.amap.com/search?keyword=%E9%BC%93%E6%B5%AA%E5%B1%BF%E9%A6%85%E9%A5%BC" target="_blank" rel="noopener noreferrer">
+    </button>
+    <button type="button" class="food-card" data-food="구랑위 파이 · 전통 과자">
       <img src="food-pie.jpg" alt="구랑위 파이 전통 과자" loading="lazy" decoding="async">
       <div class="food-card-body">
-        <strong>구랑위 파이 · 전통 과자 ↗</strong>
+        <strong>구랑위 파이 · 전통 과자</strong>
         <span>녹두·팥·망고 앙금을 바삭한 페스트리에 채운 구랑위 대표 기념품 디저트</span>
       </div>
-    </a>
-    <a class="food-card" href="https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E5%85%AB%E5%B8%82%E6%B5%B7%E9%B2%9C" target="_blank" rel="noopener noreferrer">
+    </button>
+    <button type="button" class="food-card" data-food="민난 해산물 요리">
       <img src="food-seafood.jpg" alt="해산물 요리" loading="lazy" decoding="async">
       <div class="food-card-body">
-        <strong>민난 해산물 요리 ↗</strong>
+        <strong>민난 해산물 요리</strong>
         <span>바시 시장·증조안에서 즐기는 갓 잡은 꽃게·새우·조개 찜과 구이</span>
       </div>
-    </a>
-    <a class="food-card" href="https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E8%8A%92%E6%9E%9C%E5%86%B0" target="_blank" rel="noopener noreferrer">
+    </button>
+    <button type="button" class="food-card" data-food="망고 빙수 &amp; 스무디">
       <img src="food-mango.jpg" alt="망고 빙수 디저트" loading="lazy" decoding="async">
       <div class="food-card-body">
-        <strong>망고 빙수 &amp; 스무디 ↗</strong>
+        <strong>망고 빙수 &amp; 스무디</strong>
         <span>중산로·구랑위 산책 중 시원하게 즐기는 생망고 빙수와 과일 디저트</span>
       </div>
-    </a>
-    <a class="food-card" href="https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E9%93%81%E8%A7%82%E9%9F%B3%E8%8C%B6%E5%8F%B6" target="_blank" rel="noopener noreferrer">
+    </button>
+    <button type="button" class="food-card" data-food="푸젠 우롱차 · 철관음">
       <img src="food-tea.jpg" alt="샤먼 우롱차 철관음" loading="lazy" decoding="async">
       <div class="food-card-body">
-        <strong>푸젠 우롱차 · 철관음 ↗</strong>
+        <strong>푸젠 우롱차 · 철관음</strong>
         <span>푸젠성 대표 반발효차, 식후 입가심과 기념품으로 좋은 향긋한 차</span>
       </div>
-    </a>
+    </button>
   </div>
 
   <div class="sec-head">
@@ -1150,7 +1177,7 @@
         <span>명·청 시대 석패방·붉은 벽돌 고택 거리·고성 산책 안내</span>
       </div>
     </a>
-    <a class="guide-item" href="https://uri.amap.com/search?keyword=%E6%BC%B3%E5%B7%9E%E6%96%87%E5%BA%99" target="_blank" rel="noopener noreferrer">
+    <a class="guide-item" href="https://maps.apple.com/?q=%EC%9E%A5%EC%A0%80%EC%9A%B0%20%EB%AC%B8%EB%AC%98" target="_blank" rel="noopener noreferrer">
       <img src="day2.jpg?v=2" alt="문묘 가라오 옛 거리 구룡강 야경" loading="lazy" decoding="async">
       <div class="guide-item-body">
         <strong>문묘 · 가라오 옛 거리 · 구룡강 야경 ↗</strong>
@@ -1164,7 +1191,7 @@
         <span>남양풍 기루 아케이드·야경·먹거리 운영 정보 및 후기</span>
       </div>
     </a>
-    <a class="guide-item" href="https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E7%99%BD%E5%9F%8E%E6%B2%99%E6%BB%A9" target="_blank" rel="noopener noreferrer">
+    <a class="guide-item" href="https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EB%B0%94%EC%9D%B4%EC%B2%AD%20%ED%95%B4%EB%B3%80" target="_blank" rel="noopener noreferrer">
       <img src="day3.jpg" alt="바이청 해변 환도루" loading="lazy" decoding="async">
       <div class="guide-item-body">
         <strong>바이청 해변 &amp; 환도루 해안선 ↗</strong>
@@ -1301,14 +1328,14 @@ const DAYS = [
       { label: "화이위안루 · 허구이루 (푸젠 토루)", url: "https://kr.trip.com/travel-guide/attraction/nanjing/yunshuiyao-scenic-area-18054330/" }
     ],
     foods: [
-      { label: "토루 현지 가정식", url: "https://uri.amap.com/search?keyword=%E5%8D%97%E9%9D%96%E5%9C%9F%E6%A5%BC%E5%86%9C%E5%AE%B6%E8%8F%9C" },
-      { label: "고진 길거리 차·간식", url: "https://uri.amap.com/search?keyword=%E4%BA%91%E6%B0%B4%E8%B0%A3%E5%B0%8F%E5%90%83" }
+      { label: "토루 현지 가정식", url: "https://maps.apple.com/?q=%EB%82%9C%EC%A7%95%ED%98%84%20%ED%86%A0%EB%A3%A8%20%EA%B0%80%EC%A0%95%EC%8B%9D" },
+      { label: "고진 길거리 차·간식", url: "https://maps.apple.com/?q=%EC%9C%88%EC%88%98%EC%9D%B4%EC%95%BC%EC%98%A4%20%EA%B0%84%EC%8B%9D" }
     ],
     entry: { label: "입국 안내 · 중국 온라인 입국신고서 미리 작성", url: "https://s.nia.gov.cn/ArrivalCardFillingPC/entry-registation-home" },
     hotel: "그랜드 스카이라이트 인터내셔널 호텔 링보 (장저우 남정현)",
     links: [
-      { label: "윈수이야오 지도", url: "https://uri.amap.com/search?keyword=%E4%BA%91%E6%B0%B4%E8%B0%A3%E6%99%AF%E5%8C%BA" },
-      { label: "호텔 위치", url: "https://uri.amap.com/search?keyword=%E5%8D%97%E9%9D%96%E5%87%8C%E6%B3%A2%E6%A0%BC%E5%85%B0%E4%BA%91%E5%A4%A9%E5%9B%BD%E9%99%85%E5%A4%A7%E9%85%92%E5%BA%97" }
+      { label: "윈수이야오 지도", url: "https://maps.apple.com/?q=%EC%9C%88%EC%88%98%EC%9D%B4%EC%95%BC%EC%98%A4%20%EA%B3%A0%EC%A7%84" },
+      { label: "호텔 위치", url: "https://maps.apple.com/?q=%EA%B7%B8%EB%9E%9C%EB%93%9C%20%EC%8A%A4%EC%B9%B4%EC%9D%B4%EB%9D%BC%EC%9D%B4%ED%8A%B8%20%EC%9D%B8%ED%84%B0%EB%82%B4%EC%85%94%EB%84%90%20%ED%98%B8%ED%85%94%20%EB%A7%81%EB%B3%B4%20%EB%82%9C%EC%A7%95%ED%98%84" }
     ]
   },
   {
@@ -1327,18 +1354,18 @@ const DAYS = [
     ],
     places: [
       { label: "장저우 고성 (漳州古城)", url: "https://kr.trip.com/travel-guide/attraction/zhangzhou/zhangzhou-ancient-city-33178792?curr=USD" },
-      { label: "문묘 · 가라오 옛 거리", url: "https://uri.amap.com/search?keyword=%E6%BC%B3%E5%B7%9E%E6%96%87%E5%BA%99" }
+      { label: "문묘 · 가라오 옛 거리", url: "https://maps.apple.com/?q=%EC%9E%A5%EC%A0%80%EC%9A%B0%20%EB%AC%B8%EB%AC%98" }
     ],
     foods: [
-      { label: "로우종 (肉粽)", url: "https://uri.amap.com/search?keyword=%E6%BC%B3%E5%B7%9E%E8%82%89%E7%B2%BD" },
-      { label: "루맨 (卤面)", url: "https://uri.amap.com/search?keyword=%E6%BC%B3%E5%B7%9E%E5%8D%A4%E9%9D%A2" },
-      { label: "전통 과자 (샤오츠)", url: "https://uri.amap.com/search?keyword=%E6%BC%B3%E5%B7%9E%E4%BC%A0%E7%BB%9F%E7%B3%95%E7%82%B9" },
-      { label: "사궈 (砂锅) 요리", url: "https://uri.amap.com/search?keyword=%E6%BC%B3%E5%B7%9E%E7%A0%82%E9%94%85" }
+      { label: "로우종 (肉粽)", url: "https://maps.apple.com/?q=%EC%9E%A5%EC%A0%80%EC%9A%B0%20%EB%A1%9C%EC%9A%B0%EC%A2%85" },
+      { label: "루맨 (卤面)", url: "https://maps.apple.com/?q=%EC%9E%A5%EC%A0%80%EC%9A%B0%20%EB%A3%A8%EB%A7%A8" },
+      { label: "전통 과자 (샤오츠)", url: "https://maps.apple.com/?q=%E6%BC%B3%E5%B7%9E%E4%BC%A0%E7%BB%9F%E7%B3%95%E7%82%B9" },
+      { label: "사궈 (砂锅) 요리", url: "https://maps.apple.com/?q=%E6%BC%B3%E5%B7%9E%E7%A0%82%E9%94%85" }
     ],
     hotel: "더블트리 바이 힐튼 장저우",
     links: [
-      { label: "장저우 고성 지도", url: "https://uri.amap.com/search?keyword=%E6%BC%B3%E5%B7%9E%E5%8F%A4%E5%9F%8E" },
-      { label: "더블트리 힐튼", url: "https://uri.amap.com/search?keyword=%E6%BC%B3%E5%B7%9E%E5%B8%8C%E5%B0%94%E9%A1%BF%E9%80%B8%E6%9E%97%E9%85%92%E5%BA%97" }
+      { label: "장저우 고성 지도", url: "https://maps.apple.com/?q=%EC%9E%A5%EC%A0%80%EC%9A%B0%20%EA%B3%A0%EC%84%B1" },
+      { label: "더블트리 힐튼", url: "https://maps.apple.com/?q=%EB%8D%94%EB%B8%94%ED%8A%B8%EB%A6%AC%20%EB%B0%94%EC%9D%B4%20%ED%9E%90%ED%8A%BC%20%EC%9E%A5%EC%A0%80%EC%9A%B0" }
     ]
   },
   {
@@ -1357,19 +1384,19 @@ const DAYS = [
     ],
     places: [
       { label: "중산로 보행자 거리", url: "https://kr.trip.com/travel-guide/attraction/xiamen/zhongshanlu-pedestrian-street-10524164" },
-      { label: "바이청 해변 & 환도루", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E7%99%BD%E5%9F%8E%E6%B2%99%E6%BB%A9" }
+      { label: "바이청 해변 & 환도루", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EB%B0%94%EC%9D%B4%EC%B2%AD%20%ED%95%B4%EB%B3%80" }
     ],
     foods: [
-      { label: "해산물 구이", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E6%B5%B7%E9%B2%9C%E7%83%A7%E7%83%A4" },
-      { label: "사차면 (沙茶面)", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E6%B2%99%E8%8C%B6%E9%9D%A2" },
-      { label: "굴전 (해려전/蚵仔煎)", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E8%9A%B5%E4%BB%94%E7%85%8E" },
-      { label: "망고 디저트", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E8%8A%92%E6%9E%9C%E5%86%B0" }
+      { label: "해산물 구이", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%ED%95%B4%EC%82%B0%EB%AC%BC%20%EA%B5%AC%EC%9D%B4" },
+      { label: "사차면 (沙茶面)", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EC%82%AC%EC%B0%A8%EB%A9%B4" },
+      { label: "굴전 (해려전/蚵仔煎)", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EA%B5%B4%EC%A0%84" },
+      { label: "망고 디저트", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EB%A7%9D%EA%B3%A0%EB%B9%99%EC%88%98" }
     ],
     hotel: "머큐어 호텔 중산로 보행자 거리 시뷰",
     links: [
-      { label: "중산로 보행자 거리", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E4%B8%AD%E5%B1%B1%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97" },
-      { label: "바이청 해변", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E7%99%BD%E5%9F%8E%E6%B2%99%E6%BB%A9" },
-      { label: "머큐어 호텔", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E4%B8%AD%E5%B1%B1%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97%E6%B5%B7%E6%99%AF%E7%BE%8E%E5%B1%85%E9%85%92%E5%BA%97" }
+      { label: "중산로 보행자 거리", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EC%A4%91%EC%82%B0%EB%A1%9C%20%EB%B3%B4%ED%96%89%EC%9E%90%20%EA%B1%B0%EB%A6%AC" },
+      { label: "바이청 해변", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EB%B0%94%EC%9D%B4%EC%B2%AD%20%ED%95%B4%EB%B3%80" },
+      { label: "머큐어 호텔", url: "https://maps.apple.com/?q=%EB%A8%B8%ED%81%90%EC%96%B4%20%ED%98%B8%ED%85%94%20%EC%83%A4%EB%A8%BC%20%EC%A4%91%EC%82%B0%EB%A1%9C" }
     ]
   },
   {
@@ -1396,17 +1423,17 @@ const DAYS = [
       { label: "증조안", url: "https://kr.trip.com/travel-guide/attraction/xiamen/zeng-cuo-an-village-91537?curr=CNY" }
     ],
     foods: [
-      { label: "구랑위 파이", url: "https://uri.amap.com/search?keyword=%E9%BC%93%E6%B5%AA%E5%B1%BF%E9%A6%85%E9%A5%BC" },
-      { label: "해산물 요리", url: "https://uri.amap.com/search?keyword=%E9%BC%93%E6%B5%AA%E5%B1%BF%E6%B5%B7%E9%B2%9C" },
-      { label: "망고 스무디", url: "https://uri.amap.com/search?keyword=%E9%BC%93%E6%B5%AA%E5%B1%BF%E8%8A%92%E6%9E%9C%E5%86%B0%E6%B2%99" },
-      { label: "남보타사 사찰 채식 만두", url: "https://uri.amap.com/search?keyword=%E5%8D%97%E6%99%AE%E9%99%80%E5%AF%BA%E7%B4%A0%E8%8F%9C%E9%A6%86" }
+      { label: "구랑위 파이", url: "https://maps.apple.com/?q=%EA%B5%AC%EB%9E%91%EC%9C%84%20%ED%8C%8C%EC%9D%B4" },
+      { label: "해산물 요리", url: "https://maps.apple.com/?q=%EA%B5%AC%EB%9E%91%EC%9C%84%20%ED%95%B4%EC%82%B0%EB%AC%BC" },
+      { label: "망고 스무디", url: "https://maps.apple.com/?q=%EA%B5%AC%EB%9E%91%EC%9C%84%20%EB%A7%9D%EA%B3%A0%20%EC%8A%A4%EB%AC%B4%EB%94%94" },
+      { label: "남보타사 사찰 채식 만두", url: "https://maps.apple.com/?q=%EB%82%A8%EB%B3%B4%ED%83%80%EC%82%AC%20%EC%82%AC%EC%B0%B0%20%EC%B1%84%EC%8B%9D" }
     ],
     hotel: "머큐어 호텔 중산로 보행자 거리 시뷰",
     links: [
-      { label: "구랑위 섬 지도", url: "https://uri.amap.com/search?keyword=%E9%BC%93%E6%B5%AA%E5%B1%BF" },
-      { label: "남보타사", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E5%8D%97%E6%99%AE%E9%99%80%E5%AF%BA" },
-      { label: "증조안", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E6%9B%BE%E5%8E%9D%E5%9E%B5" },
-      { label: "머큐어 호텔", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E4%B8%AD%E5%B1%B1%E8%B7%AF%E6%AD%A5%E8%A1%8C%E8%A1%97%E6%B5%B7%E6%99%AF%E7%BE%8E%E5%B1%85%E9%85%92%E5%BA%97" }
+      { label: "구랑위 섬 지도", url: "https://maps.apple.com/?q=%EA%B5%AC%EB%9E%91%EC%9C%84%20%EC%84%AC" },
+      { label: "남보타사", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EB%82%A8%EB%B3%B4%ED%83%80%EC%82%AC" },
+      { label: "증조안", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EC%A6%9D%EC%A1%B0%EC%95%88" },
+      { label: "머큐어 호텔", url: "https://maps.apple.com/?q=%EB%A8%B8%ED%81%90%EC%96%B4%20%ED%98%B8%ED%85%94%20%EC%83%A4%EB%A8%BC%20%EC%A4%91%EC%82%B0%EB%A1%9C" }
     ]
   },
   {
@@ -1428,13 +1455,13 @@ const DAYS = [
       { label: "샤먼 여행 가이드", url: "https://kr.trip.com/travel-guide/destination/xiamen-21/" }
     ],
     foods: [
-      { label: "로컬 조식 (샤오츠)", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E6%97%A9%E9%A4%90%E5%B0%8F%E5%90%83" },
-      { label: "샤먼 우롱차", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E9%93%81%E8%A7%82%E9%9F%B3%E8%8C%B6%E5%8F%B6" },
-      { label: "디저트", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E7%94%9C%E5%93%81" }
+      { label: "로컬 조식 (샤오츠)", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EB%A1%9C%EC%BB%AC%20%EC%A1%B0%EC%8B%9D" },
+      { label: "샤먼 우롱차", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EC%B2%A0%EA%B4%80%EC%9D%8C%20%EC%B0%A8" },
+      { label: "디저트", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EB%94%94%EC%A0%80%ED%8A%B8" }
     ],
     hotel: "여행 마무리 & 인천·부산 귀국",
     links: [
-      { label: "샤먼 가오치 공항", url: "https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E9%AB%98%E5%B4%8E%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA" }
+      { label: "샤먼 가오치 공항", url: "https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EA%B0%80%EC%98%A4%EC%B9%98%20%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD" }
     ]
   }
 ];
@@ -1563,7 +1590,7 @@ function renderDays() {
 
         <div>
           <div class="sub-label">로컬 미식</div>
-          <div class="food-tags">${d.foods.map(f => `<a class="food-tag" target="_blank" rel="noopener noreferrer" href="${f.url}">${f.label} ↗</a>`).join("")}</div>
+          <div class="food-tags">${d.foods.map(f => `<button type="button" class="food-tag" data-food="${f.label}">${f.label}</button>`).join("")}</div>
         </div>
 
         <div class="hotel-line">
@@ -1628,6 +1655,63 @@ function renderAll() {
 }
 
 renderAll();
+</script>
+
+<div class="food-modal" id="foodModal" hidden>
+  <div class="food-modal-backdrop" data-food-close></div>
+  <div class="food-modal-card" role="dialog" aria-modal="true" aria-labelledby="foodModalTitle">
+    <button type="button" class="food-modal-close" data-food-close aria-label="닫기">×</button>
+    <h3 id="foodModalTitle"></h3>
+    <p id="foodModalBody"></p>
+  </div>
+</div>
+<script>
+(function () {
+  var INFO = [
+    ["사차면", "땅콩과 건새우, 마늘 향이 진한 사차 국물에 면을 말아 먹는 샤먼 대표 국수예요. 새우·오징어·어묵·두부튀김 같은 토핑을 골라 얹는 방식이라, 처음엔 토핑 2~3개만 담으면 가격도 맛도 적당해요."],
+    ["굴전", "작은 굴에 고구마 전분과 달걀, 파를 섞어 지진 전이에요. 겉은 바삭하고 속은 쫀득하며, 달콤 매콤한 소스를 찍어 먹어요. 해려전이라고도 불러요."],
+    ["로우종", "대나무 잎에 찹쌀과 양념한 돼지고기, 표고, 땅콩 등을 싸서 쪄낸 민난 전통 찰밥이에요. 뜨거울 때 풀어 사차 소스나 마늘 소스에 살짝 찍어 먹으면 고소함이 살아나요."],
+    ["루맨", "돼지뼈와 해산물로 낸 진한 육수를 걸쭉하게 만들어 면 위에 붓는 장저우 대표 국수예요. 고기·오징어·달걀 같은 토핑을 얹어 먹으며, 국물이 진하고 달짝지근한 편이에요."],
+    ["사궈", "뚝배기에 해산물과 고기, 채소를 넣고 끓여 내는 요리예요. 국물이 뜨겁고 재료 맛이 진하게 우러나, 쌀밥과 함께 나눠 먹기 좋아요."],
+    ["토루", "토루 마을에서 먹는 객가(하카) 가정식이에요. 산나물과 죽순, 토종닭, 두부처럼 산골 재료를 담백하게 볶거나 끓여 내는 소박한 상차림이 특징이에요."],
+    ["구랑위 파이", "녹두나 팥, 망고 앙금을 얇고 바삭한 페스트리에 채운 구랑위 대표 과자예요. 달지 않고 고소해서 차와 함께 먹거나 기념품으로 사기 좋아요."],
+    ["해산물", "바다와 붙은 샤먼·장저우는 꽃게와 새우, 조개, 생선을 찌거나 구워 먹는 해산물 요리가 발달했어요. 바시 시장에서는 해산물을 골라 바로 조리해 주는 가게도 많아요. 주문 전에 가격을 먼저 확인하세요."],
+    ["망고", "생망고를 듬뿍 올린 빙수나 갈아 만든 스무디예요. 중산로와 구랑위 산책 중 더위를 식히기 좋고, 망고떡 같은 디저트도 함께 팔아요."],
+    ["우롱차", "푸젠성은 우롱차의 고향으로, 철관음이 대표적이에요. 반발효차라 향이 꽃처럼 은은하고 맛이 부드러워 식후 입가심이나 기념품으로 좋아요."],
+    ["철관음", "푸젠성은 우롱차의 고향으로, 철관음이 대표적이에요. 반발효차라 향이 꽃처럼 은은하고 맛이 부드러워 식후 입가심이나 기념품으로 좋아요."],
+    ["전통 과자", "민난식 전통 과자는 녹두와 땅콩, 깨, 찹쌀을 많이 써서 고소하고 쫀득한 편이에요. 마츠(찰떡)나 만젠가오(팬케이크)처럼 길거리에서 바로 만들어 주는 간식이 많아요."],
+    ["간식", "고진 골목에서는 마츠(찰떡), 만젠가오(팬케이크), 땅콩탕 같은 민난 간식을 조금씩 맛보기 좋아요. 차 한 잔과 함께 쉬어 가기에도 좋아요."],
+    ["남보타사", "남보타사는 사찰 채식 요리로도 유명해요. 고기 없이 두부와 버섯, 채소로 만든 만두와 요리가 담백하고, 소빙 같은 사찰 과자도 기념품으로 인기예요."],
+    ["조식", "샤먼 아침은 몐셴후(가는 국수탕), 땅콩탕, 창펀처럼 가볍고 따뜻한 메뉴가 대표적이에요. 노포는 오전에만 여는 곳도 있으니 일찍 가는 게 좋아요."],
+    ["디저트", "땅콩탕과 망고 빙수, 사궈탕(과일·젤리·콩을 넣은 달콤한 그릇) 같은 디저트가 대표적이에요. 식후 입가심으로 가볍게 즐기기 좋아요."]
+  ];
+  var modal = document.getElementById("foodModal");
+  var title = document.getElementById("foodModalTitle");
+  var body = document.getElementById("foodModalBody");
+  function openFood(label) {
+    var clean = label.replace(/\([^)]*\)/g, "").replace(/↗/g, "").trim();
+    var found = null;
+    for (var i = 0; i < INFO.length; i++) {
+      if (label.indexOf(INFO[i][0]) !== -1) { found = INFO[i]; break; }
+    }
+    title.textContent = clean;
+    body.textContent = found ? found[1] : "현지에서 즐기는 민난 대표 음식이에요.";
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  function closeFood() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  }
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest("[data-food]");
+    if (trigger) { openFood(trigger.getAttribute("data-food")); return; }
+    if (event.target.closest("[data-food-close]")) closeFood();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !modal.hidden) closeFood();
+  });
+})();
 </script>
 </body>
 </html>
