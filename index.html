@@ -894,6 +894,7 @@
   .food-card img, .guide-item img, .day-photo-wrap img { transition: transform 0.35s ease; }
   .food-card:hover img { transform: scale(1.04); }
   .place-link, .food-tag, .spot-link, .day-entry {
+    font-size: 12.5px; line-height: 1.4;
     min-height: 32px; align-items: center;
     transition: transform 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
   }
@@ -907,7 +908,8 @@
   button.food-card {
     font: inherit; text-align: left; padding: 0; cursor: pointer; width: 100%;
   }
-  button.food-tag { font: inherit; cursor: pointer; }
+  button { font-family: inherit; }
+  button.food-tag { cursor: pointer; }
   .food-modal { position: fixed; inset: 0; z-index: 60; }
   .food-modal[hidden] { display: none; }
   .food-modal-backdrop {
