@@ -933,6 +933,29 @@
     border: 0; background: transparent; color: var(--muted);
     font-size: 26px; line-height: 1; cursor: pointer; padding: 4px 8px;
   }
+  /* Day-grouped guide sections */
+  .guide-group { margin-top: 22px; }
+  .sec-head + .guide-group { margin-top: 0; }
+  .guide-group + .guide-group { border-top: 1px solid var(--line); padding-top: 18px; }
+  .guide-group-head {
+    display: flex; align-items: baseline; flex-wrap: wrap;
+    gap: 2px 8px; margin: 0 0 12px;
+  }
+  .guide-group-head .gg-day {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--warm);
+  }
+  .guide-group.spots .gg-day { color: var(--accent); }
+  .guide-group.eats .gg-day { color: var(--warm); }
+  .guide-group-head .gg-title {
+    margin: 0; font-size: 14.5px; font-weight: 800;
+    letter-spacing: -0.015em; color: var(--ink);
+  }
+  .guide-group-head .gg-count {
+    margin-left: auto; font-size: 11.5px; font-weight: 600;
+    color: var(--muted); white-space: nowrap;
+  }
   @media (max-width: 620px) {
     .wrap { padding-inline: 14px; }
     .food-card-grid { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
@@ -1080,164 +1103,251 @@
   </div>
 
   <div class="sec-head">
-    <h2>로컬 미식 가이드</h2>
-    <span>사진 · 지도에서 찾기</span>
+    <h2>관광지 · 명소 가이드</h2>
+    <span>일자별 명소 · 공식·여행 가이드</span>
   </div>
-  <div class="food-card-grid">
-    <button type="button" class="food-card" data-food="사차면 (沙茶面)">
-      <img src="food-shacha.jpg" alt="샤먼 사차면" loading="lazy" decoding="async">
-      <div class="food-card-body">
-        <strong>사차면 (沙茶面)</strong>
-        <span>땅콩·건새우 풍미의 진한 국물에 해산물·어묵을 얹는 샤먼 대표 국수</span>
-      </div>
-    </button>
-    <button type="button" class="food-card" data-food="해려전 · 굴전 (蚵仔煎)">
-      <img src="food-oyster.jpg" alt="해려전 굴전" loading="lazy" decoding="async">
-      <div class="food-card-body">
-        <strong>해려전 · 굴전 (蚵仔煎)</strong>
-        <span>쫀득한 고구마 전분과 신선한 굴·달걀을 지져 달콤짭짤한 소스를 얹은 요리</span>
-      </div>
-    </button>
-    <button type="button" class="food-card" data-food="로우종 (肉粽)">
-      <img src="food-zongzi.jpg" alt="로우종" loading="lazy" decoding="async">
-      <div class="food-card-body">
-        <strong>로우종 (肉粽)</strong>
-        <span>대나무 잎에 찹쌀·양념 돼지고기·표고·땅콩을 싸서 쪄낸 민난 전통 찰밥</span>
-      </div>
-    </button>
-    <button type="button" class="food-card" data-food="루맨 (卤面) · 사궈 요리">
-      <img src="food-lumian.jpg" alt="루맨 국수" loading="lazy" decoding="async">
-      <div class="food-card-body">
-        <strong>루맨 (卤面) · 사궈 요리</strong>
-        <span>진한 간장 육수에 달걀·해산물·고기를 걸쭉하게 끓여 낸 장저우·푸젠 대표 면 요리</span>
-      </div>
-    </button>
-    <button type="button" class="food-card" data-food="토루 현지 가정식 (하카 요리)">
-      <img src="food-hakka.jpg" alt="토루 현지 가정식" loading="lazy" decoding="async">
-      <div class="food-card-body">
-        <strong>토루 현지 가정식 (하카 요리)</strong>
-        <span>남정현 토루 마을에서 즐기는 산나물·죽순·토종닭 등 담백한 객가 가정식</span>
-      </div>
-    </button>
-    <button type="button" class="food-card" data-food="구랑위 파이 · 전통 과자">
-      <img src="food-pie.jpg" alt="구랑위 파이 전통 과자" loading="lazy" decoding="async">
-      <div class="food-card-body">
-        <strong>구랑위 파이 · 전통 과자</strong>
-        <span>녹두·팥·망고 앙금을 바삭한 페스트리에 채운 구랑위 대표 기념품 디저트</span>
-      </div>
-    </button>
-    <button type="button" class="food-card" data-food="민난 해산물 요리">
-      <img src="food-seafood.jpg" alt="해산물 요리" loading="lazy" decoding="async">
-      <div class="food-card-body">
-        <strong>민난 해산물 요리</strong>
-        <span>바시 시장·증조안에서 즐기는 갓 잡은 꽃게·새우·조개 찜과 구이</span>
-      </div>
-    </button>
-    <button type="button" class="food-card" data-food="망고 빙수 &amp; 스무디">
-      <img src="food-mango.jpg" alt="망고 빙수 디저트" loading="lazy" decoding="async">
-      <div class="food-card-body">
-        <strong>망고 빙수 &amp; 스무디</strong>
-        <span>중산로·구랑위 산책 중 시원하게 즐기는 생망고 빙수와 과일 디저트</span>
-      </div>
-    </button>
-    <button type="button" class="food-card" data-food="푸젠 우롱차 · 철관음">
-      <img src="food-tea.jpg" alt="샤먼 우롱차 철관음" loading="lazy" decoding="async">
-      <div class="food-card-body">
-        <strong>푸젠 우롱차 · 철관음</strong>
-        <span>푸젠성 대표 반발효차, 식후 입가심과 기념품으로 좋은 향긋한 차</span>
-      </div>
-    </button>
+
+  <div class="guide-group spots">
+    <div class="guide-group-head">
+      <span class="gg-day">공통</span>
+      <h3 class="gg-title">여행 전체 · 공식 정보</h3>
+    </div>
+    <div class="guide-list">
+      <a class="guide-item" href="https://visitchina.or.kr/travel/category/1400" target="_blank" rel="noopener noreferrer">
+        <img src="route-map.jpg" alt="푸젠성 샤먼 장저우" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>푸젠성 · 샤먼 · 장저우 공식 가이드 ↗</strong>
+          <span>중국관광청(서울사무소) 공식 푸젠성·샤먼·장저우 여행 정보</span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="guide-group spots">
+    <div class="guide-group-head">
+      <span class="gg-day">DAY 1 · 12.13 (일)</span>
+      <h3 class="gg-title">토루 · 장저우 남정현</h3>
+      <span class="gg-count">2곳</span>
+    </div>
+    <div class="guide-list">
+      <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/nanjing/yunshuiyao-scenic-area-18054330/" target="_blank" rel="noopener noreferrer">
+        <img src="day1.jpg" alt="윈수이야오 고진" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>윈수이야오 고진 (云水谣) ↗</strong>
+          <span>천년 반얀트리·수변 돌다리·물레방아 산책 안내 및 후기</span>
+        </div>
+      </a>
+      <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/nanjing/tianluokeng-tulou-cluster-86388/" target="_blank" rel="noopener noreferrer">
+        <img src="day1.jpg?v=3" alt="화이위안루 허구이루 전라갱 토루" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>화이위안루 · 허구이루 · 전라갱 토루 ↗</strong>
+          <span>유네스코 세계유산 원형·방형 토루 및 남정현 토루군 안내</span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="guide-group spots">
+    <div class="guide-group-head">
+      <span class="gg-day">DAY 2 · 12.14 (월)</span>
+      <h3 class="gg-title">장저우 시내</h3>
+      <span class="gg-count">2곳</span>
+    </div>
+    <div class="guide-list">
+      <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/zhangzhou/zhangzhou-ancient-city-33178792?curr=USD" target="_blank" rel="noopener noreferrer">
+        <img src="day2.jpg" alt="장저우 고성" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>장저우 고성 (漳州古城) ↗</strong>
+          <span>명·청 시대 석패방·붉은 벽돌 고택 거리·고성 산책 안내</span>
+        </div>
+      </a>
+      <a class="guide-item" href="https://maps.apple.com/?q=%EC%9E%A5%EC%A0%80%EC%9A%B0%20%EB%AC%B8%EB%AC%98" target="_blank" rel="noopener noreferrer">
+        <img src="day2.jpg?v=2" alt="문묘 가라오 옛 거리 구룡강 야경" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>문묘 · 가라오 옛 거리 · 구룡강 야경 ↗</strong>
+          <span>장저우 홍색 고성 옛 골목과 구룡강 야시장·야경 정보</span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="guide-group spots">
+    <div class="guide-group-head">
+      <span class="gg-day">DAY 3 · 12.15 (화)</span>
+      <h3 class="gg-title">샤먼 중산로</h3>
+      <span class="gg-count">2곳</span>
+    </div>
+    <div class="guide-list">
+      <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/zhongshanlu-pedestrian-street-10524164" target="_blank" rel="noopener noreferrer">
+        <img src="spot-zhongshan.jpg" alt="중산로 보행자 거리" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>중산로 보행자 거리 (中山路) ↗</strong>
+          <span>남양풍 기루 아케이드·야경·먹거리 운영 정보 및 후기</span>
+        </div>
+      </a>
+      <a class="guide-item" href="https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EB%B0%94%EC%9D%B4%EC%B2%AD%20%ED%95%B4%EB%B3%80" target="_blank" rel="noopener noreferrer">
+        <img src="day3.jpg" alt="바이청 해변 환도루" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>바이청 해변 &amp; 환도루 해안선 ↗</strong>
+          <span>바다 전망 산책·해상 산책로·샤먼 해안 명소 안내</span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="guide-group spots">
+    <div class="guide-group-head">
+      <span class="gg-day">DAY 4 · 12.16 (수)</span>
+      <h3 class="gg-title">샤먼 구랑위</h3>
+      <span class="gg-count">5곳</span>
+    </div>
+    <div class="guide-list">
+      <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/kulangsu-10524162/" target="_blank" rel="noopener noreferrer">
+        <img src="day4.jpg" alt="구랑위 섬" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>구랑위 섬 (鼓浪嶼) ↗</strong>
+          <span>페리 선착장·입도 방법·서양식 영사관 도보 코스 안내</span>
+        </div>
+      </a>
+      <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/sunlight-rock-75844/" target="_blank" rel="noopener noreferrer">
+        <img src="spot-sunlight.jpg" alt="일광암" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>일광암 (日光岩) ↗</strong>
+          <span>구랑위 최고봉 전망대 운영 시간 및 티켓 정보</span>
+        </div>
+      </a>
+      <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/shuzhuang-garden-75845/" target="_blank" rel="noopener noreferrer">
+        <img src="spot-shuzhuang.jpg" alt="숙장화원 피아노박물관" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>숙장화원 &amp; 피아노박물관 ↗</strong>
+          <span>바다를 품은 해변 정원·고전 피아노 박물관 안내</span>
+        </div>
+      </a>
+      <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/nanputuo-temple-75843/" target="_blank" rel="noopener noreferrer">
+        <img src="spot-nanputuo.jpg" alt="남보타사" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>남보타사 (南普陀寺) ↗</strong>
+          <span>무료 입장·예약 안내·오로봉 등산로 및 사찰 채식 정보</span>
+        </div>
+      </a>
+      <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/zeng-cuo-an-village-91537?curr=CNY" target="_blank" rel="noopener noreferrer">
+        <img src="day5.jpg" alt="증조안 미식 예술 거리" loading="lazy" decoding="async">
+        <div class="guide-item-body">
+          <strong>증조안 (曾厝垵) 미식·예술 거리 ↗</strong>
+          <span>아기자기한 예술 상점과 활기찬 먹거리 야시장 안내</span>
+        </div>
+      </a>
+    </div>
   </div>
 
   <div class="sec-head">
-    <h2>관광지별 공식·여행 가이드</h2>
-    <span>명소별 가이드 · 지도</span>
+    <h2>로컬 미식 가이드</h2>
+    <span>일자별 미식 · 탭하면 소개</span>
   </div>
-  <div class="guide-list">
-    <a class="guide-item" href="https://visitchina.or.kr/travel/category/1400" target="_blank" rel="noopener noreferrer">
-      <img src="route-map.jpg" alt="푸젠성 샤먼 장저우" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>푸젠성 · 샤먼 · 장저우 공식 가이드 ↗</strong>
-        <span>중국관광청(서울사무소) 공식 푸젠성·샤먼·장저우 여행 정보</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/nanjing/yunshuiyao-scenic-area-18054330/" target="_blank" rel="noopener noreferrer">
-      <img src="day1.jpg" alt="윈수이야오 고진" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>윈수이야오 고진 (云水谣) ↗</strong>
-        <span>천년 반얀트리·수변 돌다리·물레방아 산책 안내 및 후기</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/nanjing/tianluokeng-tulou-cluster-86388/" target="_blank" rel="noopener noreferrer">
-      <img src="day1.jpg?v=3" alt="화이위안루 허구이루 전라갱 토루" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>화이위안루 · 허구이루 · 전라갱 토루 ↗</strong>
-        <span>유네스코 세계유산 원형·방형 토루 및 남정현 토루군 안내</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/zhangzhou/zhangzhou-ancient-city-33178792?curr=USD" target="_blank" rel="noopener noreferrer">
-      <img src="day2.jpg" alt="장저우 고성" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>장저우 고성 (漳州古城) ↗</strong>
-        <span>명·청 시대 석패방·붉은 벽돌 고택 거리·고성 산책 안내</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://maps.apple.com/?q=%EC%9E%A5%EC%A0%80%EC%9A%B0%20%EB%AC%B8%EB%AC%98" target="_blank" rel="noopener noreferrer">
-      <img src="day2.jpg?v=2" alt="문묘 가라오 옛 거리 구룡강 야경" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>문묘 · 가라오 옛 거리 · 구룡강 야경 ↗</strong>
-        <span>장저우 홍색 고성 옛 골목과 구룡강 야시장·야경 정보</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/zhongshanlu-pedestrian-street-10524164" target="_blank" rel="noopener noreferrer">
-      <img src="spot-zhongshan.jpg" alt="중산로 보행자 거리" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>중산로 보행자 거리 (中山路) ↗</strong>
-        <span>남양풍 기루 아케이드·야경·먹거리 운영 정보 및 후기</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://maps.apple.com/?q=%EC%83%A4%EB%A8%BC%20%EB%B0%94%EC%9D%B4%EC%B2%AD%20%ED%95%B4%EB%B3%80" target="_blank" rel="noopener noreferrer">
-      <img src="day3.jpg" alt="바이청 해변 환도루" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>바이청 해변 &amp; 환도루 해안선 ↗</strong>
-        <span>바다 전망 산책·해상 산책로·샤먼 해안 명소 안내</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/kulangsu-10524162/" target="_blank" rel="noopener noreferrer">
-      <img src="day4.jpg" alt="구랑위 섬" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>구랑위 섬 (鼓浪嶼) ↗</strong>
-        <span>페리 선착장·입도 방법·서양식 영사관 도보 코스 안내</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/sunlight-rock-75844/" target="_blank" rel="noopener noreferrer">
-      <img src="spot-sunlight.jpg" alt="일광암" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>일광암 (日光岩) ↗</strong>
-        <span>구랑위 최고봉 전망대 운영 시간 및 티켓 정보</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/shuzhuang-garden-75845/" target="_blank" rel="noopener noreferrer">
-      <img src="spot-shuzhuang.jpg" alt="숙장화원 피아노박물관" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>숙장화원 &amp; 피아노박물관 ↗</strong>
-        <span>바다를 품은 해변 정원·고전 피아노 박물관 안내</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/nanputuo-temple-75843/" target="_blank" rel="noopener noreferrer">
-      <img src="spot-nanputuo.jpg" alt="남보타사" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>남보타사 (南普陀寺) ↗</strong>
-        <span>무료 입장·예약 안내·오로봉 등산로 및 사찰 채식 정보</span>
-      </div>
-    </a>
-    <a class="guide-item" href="https://kr.trip.com/travel-guide/attraction/xiamen/zeng-cuo-an-village-91537?curr=CNY" target="_blank" rel="noopener noreferrer">
-      <img src="day5.jpg" alt="증조안 미식 예술 거리" loading="lazy" decoding="async">
-      <div class="guide-item-body">
-        <strong>증조안 (曾厝垵) 미식·예술 거리 ↗</strong>
-        <span>아기자기한 예술 상점과 활기찬 먹거리 야시장 안내</span>
-      </div>
-    </a>
+
+  <div class="guide-group eats">
+    <div class="guide-group-head">
+      <span class="gg-day">DAY 1 · 12.13 (일)</span>
+      <h3 class="gg-title">토루 · 장저우 남정현</h3>
+      <span class="gg-count">1가지</span>
+    </div>
+    <div class="food-card-grid">
+      <button type="button" class="food-card" data-food="토루 현지 가정식 (하카 요리)">
+        <img src="food-hakka.jpg" alt="토루 현지 가정식" loading="lazy" decoding="async">
+        <div class="food-card-body">
+          <strong>토루 현지 가정식 (하카 요리)</strong>
+          <span>남정현 토루 마을에서 즐기는 산나물·죽순·토종닭 등 담백한 객가 가정식</span>
+        </div>
+      </button>
+    </div>
+  </div>
+  <div class="guide-group eats">
+    <div class="guide-group-head">
+      <span class="gg-day">DAY 2 · 12.14 (월)</span>
+      <h3 class="gg-title">장저우 시내</h3>
+      <span class="gg-count">2가지</span>
+    </div>
+    <div class="food-card-grid">
+      <button type="button" class="food-card" data-food="로우종 (肉粽)">
+        <img src="food-zongzi.jpg" alt="로우종" loading="lazy" decoding="async">
+        <div class="food-card-body">
+          <strong>로우종 (肉粽)</strong>
+          <span>대나무 잎에 찹쌀·양념 돼지고기·표고·땅콩을 싸서 쪄낸 민난 전통 찰밥</span>
+        </div>
+      </button>
+      <button type="button" class="food-card" data-food="루맨 (卤面) · 사궈 요리">
+        <img src="food-lumian.jpg" alt="루맨 국수" loading="lazy" decoding="async">
+        <div class="food-card-body">
+          <strong>루맨 (卤面) · 사궈 요리</strong>
+          <span>진한 간장 육수에 달걀·해산물·고기를 걸쭉하게 끓여 낸 장저우·푸젠 대표 면 요리</span>
+        </div>
+      </button>
+    </div>
+  </div>
+  <div class="guide-group eats">
+    <div class="guide-group-head">
+      <span class="gg-day">DAY 3 · 12.15 (화)</span>
+      <h3 class="gg-title">샤먼 중산로</h3>
+      <span class="gg-count">3가지</span>
+    </div>
+    <div class="food-card-grid">
+      <button type="button" class="food-card" data-food="사차면 (沙茶面)">
+        <img src="food-shacha.jpg" alt="샤먼 사차면" loading="lazy" decoding="async">
+        <div class="food-card-body">
+          <strong>사차면 (沙茶面)</strong>
+          <span>땅콩·건새우 풍미의 진한 국물에 해산물·어묵을 얹는 샤먼 대표 국수</span>
+        </div>
+      </button>
+      <button type="button" class="food-card" data-food="해려전 · 굴전 (蚵仔煎)">
+        <img src="food-oyster.jpg" alt="해려전 굴전" loading="lazy" decoding="async">
+        <div class="food-card-body">
+          <strong>해려전 · 굴전 (蚵仔煎)</strong>
+          <span>쫀득한 고구마 전분과 신선한 굴·달걀을 지져 달콤짭짤한 소스를 얹은 요리</span>
+        </div>
+      </button>
+      <button type="button" class="food-card" data-food="민난 해산물 요리">
+        <img src="food-seafood.jpg" alt="해산물 요리" loading="lazy" decoding="async">
+        <div class="food-card-body">
+          <strong>민난 해산물 요리</strong>
+          <span>바시 시장·증조안에서 즐기는 갓 잡은 꽃게·새우·조개 찜과 구이</span>
+        </div>
+      </button>
+    </div>
+  </div>
+  <div class="guide-group eats">
+    <div class="guide-group-head">
+      <span class="gg-day">DAY 4 · 12.16 (수)</span>
+      <h3 class="gg-title">샤먼 구랑위</h3>
+      <span class="gg-count">2가지</span>
+    </div>
+    <div class="food-card-grid">
+      <button type="button" class="food-card" data-food="구랑위 파이 · 전통 과자">
+        <img src="food-pie.jpg" alt="구랑위 파이 전통 과자" loading="lazy" decoding="async">
+        <div class="food-card-body">
+          <strong>구랑위 파이 · 전통 과자</strong>
+          <span>녹두·팥·망고 앙금을 바삭한 페스트리에 채운 구랑위 대표 기념품 디저트</span>
+        </div>
+      </button>
+      <button type="button" class="food-card" data-food="망고 빙수 &amp; 스무디">
+        <img src="food-mango.jpg" alt="망고 빙수 디저트" loading="lazy" decoding="async">
+        <div class="food-card-body">
+          <strong>망고 빙수 &amp; 스무디</strong>
+          <span>중산로·구랑위 산책 중 시원하게 즐기는 생망고 빙수와 과일 디저트</span>
+        </div>
+      </button>
+    </div>
+  </div>
+  <div class="guide-group eats">
+    <div class="guide-group-head">
+      <span class="gg-day">DAY 5 · 12.17 (목)</span>
+      <h3 class="gg-title">샤먼 → 귀국</h3>
+      <span class="gg-count">1가지</span>
+    </div>
+    <div class="food-card-grid">
+      <button type="button" class="food-card" data-food="푸젠 우롱차 · 철관음">
+        <img src="food-tea.jpg" alt="샤먼 우롱차 철관음" loading="lazy" decoding="async">
+        <div class="food-card-body">
+          <strong>푸젠 우롱차 · 철관음</strong>
+          <span>푸젠성 대표 반발효차, 식후 입가심과 기념품으로 좋은 향긋한 차</span>
+        </div>
+      </button>
+    </div>
   </div>
 
   <div class="sec-head">
