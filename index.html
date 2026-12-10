@@ -11,6 +11,8 @@
 <link rel="icon" type="image/png" href="icon-192-v6.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v6.png">
 <title>샤먼 &amp; 장저우 4박 5일</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
     --bg: #FAFBFD;
@@ -44,7 +46,7 @@
     padding: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     line-height: 1.6;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -104,7 +106,7 @@
   }
   h1 {
     margin: 0;
-    font-family: 'Hahmlet', Georgia, serif;
+    font-family: 'Pretendard Variable', 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
     font-size: 30px;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -153,7 +155,7 @@
   }
   .sec-head h2 {
     margin: 0;
-    font-family: 'Hahmlet', Georgia, serif;
+    font-family: 'Pretendard Variable', 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
     font-size: 18px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -326,7 +328,7 @@
   }
   .day-title {
     margin: 3px 0 0;
-    font-family: 'Hahmlet', Georgia, serif;
+    font-family: 'Pretendard Variable', 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
     font-size: 17px;
     font-weight: 600;
     line-height: 1.35;
@@ -810,7 +812,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-family: 'Hahmlet', Georgia, serif;
+    font-family: 'Pretendard Variable', 'Pretendard Variable', 'Pretendard', -apple-system, sans-serif;
     font-size: 15px;
     font-weight: 600;
   }
@@ -865,7 +867,8 @@
       radial-gradient(700px 320px at 105% 0, var(--warm-soft), transparent 60%),
       var(--bg);
   }
-  h1 { font-size: clamp(28px, 6vw, 40px); }
+  h1 { font-size: clamp(28px, 6vw, 40px); font-weight: 800; letter-spacing: -0.03em; }
+  .sec-head h2, .day-title { font-weight: 800; letter-spacing: -0.02em; }
   .subtitle { font-size: 14.5px; }
   .cover-wrap { border-radius: 20px; }
   .sec-head { margin-top: 36px; }
@@ -919,7 +922,7 @@
     padding: 22px 22px 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
   }
   .food-modal-card h3 {
-    margin: 0 36px 10px 0; font-family: 'Hahmlet', Georgia, serif;
+    margin: 0 36px 10px 0; font-weight: 800; letter-spacing: -0.02em;
     font-size: 20px; color: var(--accent);
   }
   .food-modal-card p { margin: 0; font-size: 14.5px; line-height: 1.75; }
