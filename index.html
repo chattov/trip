@@ -648,39 +648,45 @@
 
   .food-card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 10px;
   }
   .food-card {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 12px;
+    align-items: center;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    padding: 10px;
     text-decoration: none;
     color: var(--ink);
     box-shadow: var(--shadow);
   }
   .food-card img {
-    width: 100%;
-    height: 160px;
+    width: 76px;
+    height: 60px;
     object-fit: cover;
+    border-radius: 10px;
     display: block;
+    background: var(--sand);
   }
   .food-card-body {
-    padding: 12px 14px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
   .food-card-body strong {
-    font-size: 14px;
+    font-size: 13.5px;
     color: var(--accent);
+    line-height: 1.3;
   }
   .food-card-body span {
     font-size: 12px;
     color: var(--muted);
+    line-height: 1.45;
   }
 
   /* Tourism Guides & Posters */
@@ -891,8 +897,7 @@
     transform: translateY(-3px); border-color: var(--accent);
     box-shadow: 0 14px 34px rgba(27, 107, 130, 0.14);
   }
-  .food-card img, .guide-item img, .day-photo-wrap img { transition: transform 0.35s ease; }
-  .food-card:hover img { transform: scale(1.04); }
+  .guide-item img, .day-photo-wrap img { transition: transform 0.35s ease; }
   .place-link, .food-tag, .spot-link, .day-entry {
     font-size: 12.5px; line-height: 1.4;
     min-height: 32px; align-items: center;
@@ -906,7 +911,7 @@
     outline-offset: 2px;
   }
   button.food-card {
-    font: inherit; text-align: left; padding: 0; cursor: pointer; width: 100%;
+    font: inherit; text-align: left; padding: 10px; cursor: pointer; width: 100%;
   }
   button { font-family: inherit; }
   button.food-tag { cursor: pointer; }
@@ -958,7 +963,9 @@
   }
   @media (max-width: 620px) {
     .wrap { padding-inline: 14px; }
-    .food-card-grid { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+    .food-card-grid { grid-template-columns: 1fr; }
+    .food-card { grid-template-columns: 68px 1fr; }
+    .food-card img { width: 68px; height: 56px; }
     .guide-item { grid-template-columns: 68px 1fr; }
     .guide-item img { width: 68px; height: 56px; }
   }
@@ -966,7 +973,6 @@
     *, *::before, *::after { transition: none !important; }
     .food-card:hover, .guide-item:hover, .place-link:hover,
     .food-tag:hover, .spot-link:hover, .day-entry:hover { transform: none; }
-    .food-card:hover img { transform: none; }
   }
 </style>
 </head>
