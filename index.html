@@ -1019,8 +1019,13 @@
     <div class="nia-hotel">
       <div class="nia-label">숙소 (체류 정보란에 입력 · 탭하면 복사)</div>
       <div class="nia-fields">
+        <button type="button" class="nia-field" data-copy="GRAND SKYLIGHT INTERNATIONAL HOTEL LINGBO, No. 48, Tianbei Building, Guanyang Village, Meilin Town, Nanjing County, Fujian, China" onclick="copyNiaField(this)">
+          <span class="nia-field-k">첫날 숙소 · English</span>
+          <span class="nia-field-v">GRAND SKYLIGHT INTERNATIONAL HOTEL LINGBO, No. 48, Tianbei Building, Guanyang Village, Meilin Town, Nanjing County, Fujian, China</span>
+          <span class="nia-field-i">복사</span>
+        </button>
         <button type="button" class="nia-field" data-copy="Mercure Hotel (Zhongshan Road Pedestrian Street Seaview)" onclick="copyNiaField(this)">
-          <span class="nia-field-k">숙소명 · English</span>
+          <span class="nia-field-k">샤먼 숙소 · English</span>
           <span class="nia-field-v">Mercure Hotel (Zhongshan Road Pedestrian Street Seaview)</span>
           <span class="nia-field-i">복사</span>
         </button>
@@ -1426,11 +1431,13 @@ const DAYS = [
     wxText: "17~21°C",
     wxSub: "이슬비 67% · 우산 챙기기",
     spots: [
+      "남정토루 (전라갱·융화루) 탐방 후 장저우 시내로 이동",
       "장저우 고성 (漳州古城): 명·청 시대 전통 석패방과 붉은 벽돌 고택 거리",
       "장저우 홍색 고성 옛 골목 투어, 문묘 & 가라오 옛 거리",
       "장저우 시내 이동 & 저녁 구룡강 야경·야시장 산책"
     ],
     places: [
+      { label: "전라갱·융화루 토루", url: "https://kr.trip.com/travel-guide/attraction/nanjing/tianluokeng-tulou-cluster-86388/" },
       { label: "장저우 고성 (漳州古城)", url: "https://kr.trip.com/travel-guide/attraction/zhangzhou/zhangzhou-ancient-city-33178792?curr=USD" },
       { label: "문묘 · 가라오 옛 거리", url: "https://maps.apple.com/?q=%EC%9E%A5%EC%A0%80%EC%9A%B0%20%EB%AC%B8%EB%AC%98" }
     ],
@@ -1768,12 +1775,14 @@ renderAll();
   var body = document.getElementById("foodModalBody");
   function openFood(label) {
     var clean = label.replace(/\([^)]*\)/g, "").replace(/↗/g, "").trim();
-    var found = null;
+    var parts = [];
     for (var i = 0; i < INFO.length; i++) {
-      if (label.indexOf(INFO[i][0]) !== -1) { found = INFO[i]; break; }
+      if (label.indexOf(INFO[i][0]) !== -1 && parts.indexOf(INFO[i][1]) === -1) {
+        parts.push(INFO[i][1]);
+      }
     }
     title.textContent = clean;
-    body.textContent = found ? found[1] : "현지에서 즐기는 민난 대표 음식이에요.";
+    body.textContent = parts.length ? parts.join(" ") : "현지에서 즐기는 민난 대표 음식이에요.";
     modal.hidden = false;
     document.body.style.overflow = "hidden";
   }
