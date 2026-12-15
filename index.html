@@ -600,6 +600,56 @@
     background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
   }
 
+  /* 접히는 입국신고 카드 (중국·한국) */
+  .nia-card.collapsible { gap: 0; }
+  button.nia-head {
+    background: none;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    font-family: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+  }
+  button.nia-head .nia-head-txt { display: block; flex: 1 1 auto; min-width: 0; }
+  .nia-toggle {
+    margin-left: auto;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(27, 107, 130, 0.22);
+    border-radius: 999px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+  .nia-chev { display: inline-block; font-size: 10px; transition: transform 0.28s ease; }
+  .nia-card.open .nia-chev { transform: rotate(180deg); }
+  .nia-fold {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .nia-fold-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 14px;
+  }
+  .nia-card.kr .nia-head-txt strong { color: var(--accent); }
+  .nia-card.kr .nia-tip-list strong { color: var(--accent); }
+  .nia-card.kr .nia-tip-list code {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
   /* Packing Checklist */
   .pack-grid {
     display: grid;
@@ -998,56 +1048,6 @@
     </div>
   </div>
 
-  <div class="nia-card">
-    <div class="nia-head">
-      <span class="nia-flag">🇨🇳</span>
-      <div class="nia-head-txt">
-        <strong>출국 전 필수 · 중국 온라인 입국신고서</strong>
-        <span>중국 국가이민관리국 공식 · 종이 신고서 대신 미리 작성하고 QR코드로 입국 (무료) · 현장 작성도 가능</span>
-      </div>
-    </div>
-
-    <div>
-      <div class="nia-label">작성 전 미리 준비</div>
-      <div class="nia-chips">
-        <span>여권</span>
-        <span>항공권 편명 · 출도착 날짜</span>
-        <span>숙박 주소</span>
-      </div>
-    </div>
-
-    <div class="nia-hotel">
-      <div class="nia-label">숙소 (체류 정보란에 입력 · 탭하면 복사)</div>
-      <div class="nia-fields">
-        <button type="button" class="nia-field" data-copy="GRAND SKYLIGHT INTERNATIONAL HOTEL LINGBO, No. 48, Tianbei Building, Guanyang Village, Meilin Town, Nanjing County, Fujian, China" onclick="copyNiaField(this)">
-          <span class="nia-field-k">첫날 숙소 · English</span>
-          <span class="nia-field-v">GRAND SKYLIGHT INTERNATIONAL HOTEL LINGBO, No. 48, Tianbei Building, Guanyang Village, Meilin Town, Nanjing County, Fujian, China</span>
-          <span class="nia-field-i">복사</span>
-        </button>
-        <button type="button" class="nia-field" data-copy="Mercure Hotel (Zhongshan Road Pedestrian Street Seaview)" onclick="copyNiaField(this)">
-          <span class="nia-field-k">샤먼 숙소 · English</span>
-          <span class="nia-field-v">Mercure Hotel (Zhongshan Road Pedestrian Street Seaview)</span>
-          <span class="nia-field-i">복사</span>
-        </button>
-      </div>
-    </div>
-
-    <div>
-      <div class="nia-label">작성 팁</div>
-      <ul class="nia-tip-list">
-        <li><strong>입국 72시간 이내</strong>부터 작성 가능 — 12/13 입국이면 <strong>12/10(목)</strong>부터</li>
-        <li>여권 촬영·업로드가 있어 <strong>모바일 작성 권장</strong> (한국어 오류가 있으면 영어 선택)</li>
-        <li>관광 무비자 → 비자 소지 <strong>NO</strong> · <strong>Visa-Free Entry</strong> 선택</li>
-        <li>완료 후 <strong>QR코드 다운로드·이메일 저장</strong> 모두 권장 · 성인은 각자 개별 작성</li>
-      </ul>
-    </div>
-
-    <div class="nia-actions">
-      <a class="nia-btn" href="https://s.nia.gov.cn/ArrivalCardFillingPC/entry-registation-home" target="_blank" rel="noopener noreferrer">작성하기 ↗</a>
-      <a class="nia-btn ghost" href="https://m.blog.naver.com/iostour/224303815135" target="_blank" rel="noopener noreferrer">작성 방법 보기 ↗</a>
-    </div>
-  </div>
-
   <div class="sec-head">
     <h2>날씨 &amp; 옷차림</h2>
     <span>12.08 예보 기준</span>
@@ -1388,6 +1388,116 @@
     </div>
   </div>
 
+  <div class="nia-card collapsible" id="niaCard">
+    <button type="button" class="nia-head" id="niaToggle" aria-expanded="false"
+            aria-controls="niaBody" onclick="toggleFold(this)">
+      <span class="nia-flag">🇨🇳</span>
+      <span class="nia-head-txt">
+        <strong>출국 전 필수 · 중국 온라인 입국신고서</strong>
+        <span>중국 국가이민관리국 공식 · 종이 신고서 대신 미리 작성하고 QR코드로 입국 (무료) · 현장 작성도 가능</span>
+      </span>
+      <span class="nia-toggle">
+        <span class="nia-toggle-txt">펼치기</span>
+        <span class="nia-chev">▾</span>
+      </span>
+    </button>
+    <div class="nia-fold" id="niaBody">
+      <div class="nia-fold-inner">
+
+        <div>
+          <div class="nia-label">작성 전 미리 준비</div>
+          <div class="nia-chips">
+            <span>여권</span>
+            <span>항공권 편명 · 출도착 날짜</span>
+            <span>숙박 주소</span>
+          </div>
+        </div>
+
+        <div class="nia-hotel">
+          <div class="nia-label">숙소 (체류 정보란에 입력 · 탭하면 복사)</div>
+          <div class="nia-fields">
+            <button type="button" class="nia-field" data-copy="GRAND SKYLIGHT INTERNATIONAL HOTEL LINGBO, No. 48, Tianbei Building, Guanyang Village, Meilin Town, Nanjing County, Fujian, China" onclick="copyNiaField(this)">
+              <span class="nia-field-k">첫날 숙소 · English</span>
+              <span class="nia-field-v">GRAND SKYLIGHT INTERNATIONAL HOTEL LINGBO, No. 48, Tianbei Building, Guanyang Village, Meilin Town, Nanjing County, Fujian, China</span>
+              <span class="nia-field-i">복사</span>
+            </button>
+            <button type="button" class="nia-field" data-copy="Mercure Hotel (Zhongshan Road Pedestrian Street Seaview)" onclick="copyNiaField(this)">
+              <span class="nia-field-k">샤먼 숙소 · English</span>
+              <span class="nia-field-v">Mercure Hotel (Zhongshan Road Pedestrian Street Seaview)</span>
+              <span class="nia-field-i">복사</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nia-label">작성 팁</div>
+          <ul class="nia-tip-list">
+            <li><strong>입국 72시간 이내</strong>부터 작성 가능 — 12/13 입국이면 <strong>12/10(목)</strong>부터</li>
+            <li>여권 촬영·업로드가 있어 <strong>모바일 작성 권장</strong> (한국어 오류가 있으면 영어 선택)</li>
+            <li>관광 무비자 → 비자 소지 <strong>NO</strong> · <strong>Visa-Free Entry</strong> 선택</li>
+            <li>완료 후 <strong>QR코드 다운로드·이메일 저장</strong> 모두 권장 · 성인은 각자 개별 작성</li>
+          </ul>
+        </div>
+
+        <div class="nia-actions">
+          <a class="nia-btn" href="https://s.nia.gov.cn/ArrivalCardFillingPC/entry-registation-home" target="_blank" rel="noopener noreferrer">작성하기 ↗</a>
+          <a class="nia-btn ghost" href="https://m.blog.naver.com/iostour/224303815135" target="_blank" rel="noopener noreferrer">작성 방법 보기 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nia-card kr collapsible" id="krCard">
+    <button type="button" class="nia-head" id="krToggle" aria-expanded="false"
+            aria-controls="krBody" onclick="toggleFold(this)">
+      <span class="nia-flag">🇰🇷</span>
+      <span class="nia-head-txt">
+        <strong>귀국 시 · 한국 입국 신고 안내</strong>
+        <span>입국신고서 · 검역(Q-CODE) · 세관 신고 — 해당되는 경우에만 준비</span>
+      </span>
+      <span class="nia-toggle">
+        <span class="nia-toggle-txt">펼치기</span>
+        <span class="nia-chev">▾</span>
+      </span>
+    </button>
+
+    <div class="nia-fold" id="krBody">
+      <div class="nia-fold-inner">
+        <div>
+          <div class="nia-label">입국신고서 · 법무부 전자입국신고 (e-Arrival Card)</div>
+          <ul class="nia-tip-list">
+            <li><strong>대한민국 국민은 입국신고서 작성 불필요</strong> — 종이·전자 모두 면제, 자동출입국심사를 그대로 이용</li>
+            <li>동행 중 <strong>외국인</strong>만 대상: 단기체류 <strong>90일 이하</strong>이고 유효한 <strong>K-ETA·외국인등록증이 없는</strong> 경우 <strong>도착 3일 전부터</strong> 작성</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nia-label">검역 신고 · Q-CODE (질병관리청)</div>
+          <ul class="nia-tip-list">
+            <li><strong>샤먼·장저우(푸젠성)</strong>는 중점검역관리지역에 해당하지 않음 — 광둥·광시·쓰촨·안휘·윈난·장시·장쑤·텐진·후난·후베이성 등 경유 시에만 필수</li>
+            <li>다만 <strong>중국 전역이 검역관리지역</strong>이라, <strong>발열·기침 등 증상이 있는 경우에만</strong> Q-CODE(도착 7일 전부터 입력 가능) 또는 건강상태질문서 제출 — <strong>무증상이면 제출 불요</strong></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="nia-label">세관 신고 · 관세청 여행자 휴대품</div>
+          <ul class="nia-tip-list">
+            <li><strong>신고할 물품이 없으면 신고서 작성 불필요</strong> — '세관 신고없음' 통로로 통과</li>
+            <li><strong>면세 한도</strong>: 1인 <strong>미화 $800 이하</strong>(국내·입국장 면세점 포함) · 술 <strong>2L 이하($400 이하)</strong> · 담배 <strong>200개비</strong> · 향수 <strong>100ml</strong></li>
+            <li><strong>반입 금지</strong>: 중국산 육가공품(소시지·육포)·과일·식물류. 초과 물품이 있으면 모바일 <strong>여행자 세관신고</strong>(<code>m.customs.go.kr/tms/</code>)로 자진신고 — <strong>관세 30% 감면</strong>, 미신고 시 <strong>가산세 40%</strong></li>
+          </ul>
+        </div>
+
+        <div class="nia-actions">
+          <a class="nia-btn" href="https://www.e-arrivalcard.go.kr" target="_blank" rel="noopener noreferrer">전자입국신고 ↗</a>
+          <a class="nia-btn ghost" href="https://qcode.kdca.go.kr" target="_blank" rel="noopener noreferrer">Q-CODE ↗</a>
+          <a class="nia-btn ghost" href="https://travelhealth.kdca.go.kr" target="_blank" rel="noopener noreferrer">검역정보 안내 ↗</a>
+          <a class="nia-btn ghost" href="https://m.customs.go.kr/tms/" target="_blank" rel="noopener noreferrer">여행자 세관신고 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="modal" id="posterModal" onclick="closePoster()">
     <div class="modal-inner" onclick="event.stopPropagation()">
       <img id="modalImg" src="" alt="">
@@ -1614,6 +1724,31 @@ function copyNiaField(btn) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(done).catch(fallback);
   } else fallback();
+}
+
+function toggleFold(btn) {
+  const card = btn.closest(".nia-card");
+  if (!card) return;
+  const body = card.querySelector(".nia-fold");
+  if (!body) return;
+  const label = btn.querySelector(".nia-toggle-txt");
+  const isOpen = card.classList.contains("open");
+  if (isOpen) {
+    body.style.maxHeight = body.scrollHeight + "px";
+    void body.offsetHeight;
+    body.style.maxHeight = "0px";
+    card.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    if (label) label.textContent = "펼치기";
+  } else {
+    card.classList.add("open");
+    body.style.maxHeight = body.scrollHeight + "px";
+    btn.setAttribute("aria-expanded", "true");
+    if (label) label.textContent = "접기";
+    setTimeout(() => {
+      if (card.classList.contains("open")) body.style.maxHeight = "none";
+    }, 400);
+  }
 }
 
 function updateDday() {
